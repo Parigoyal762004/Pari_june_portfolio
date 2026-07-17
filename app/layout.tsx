@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
+import { SITE } from "@/lib/site";
 
 const description =
   "Pari Goyal builds agentic AI systems that run in production, not demos. Five shipped for real companies: deal-flow engines, lead-qualification and quotation pipelines, automation agents, on n8n, Supabase, and the Claude API. One of them carried a mandate worth up to ₹20 crore. Open to agentic AI, AI automation, and founding engineer roles, remote.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://parigoyal.com"),
+  metadataBase: new URL(SITE),
   title: {
     default: "Pari Goyal | Agentic AI & Automation Engineer",
     template: "%s | Pari Goyal",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pari Goyal | Agentic AI & Automation Engineer",
     description,
-    url: "https://parigoyal.com",
+    url: SITE,
     siteName: "Pari Goyal",
     images: [
       {

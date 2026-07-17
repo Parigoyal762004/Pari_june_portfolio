@@ -6,21 +6,25 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Pari Goyal. Open to GTM, BD, and founder's office roles at funded startups. Email goyalpari70@gmail.com.",
+    "Get in touch with Pari Goyal, agentic AI and automation engineer. Open to agentic AI, AI automation, and founding engineer roles. Remote, anywhere. Email goyalpari70@gmail.com.",
 };
 
 const faqs = [
   {
     q: "What does Pari actually do?",
-    a: "I help early-stage companies raise capital and scale from zero. That means closing mandates, building GTM and AI systems from scratch, and automating the work that should never have been manual.",
+    a: "I build agentic AI systems that run in production, not demos. A deal-management CRM on Next.js, Supabase and the Claude API that has processed 200+ leads and carried a mandate worth up to ₹20 crore. An AI lead-qualification and quotation pipeline wired into Stripe. Automation agents that quietly delete the work nobody should be doing by hand.",
   },
   {
     q: "What kind of role are you looking for?",
-    a: "A real role at a funded startup where my thinking and my execution both matter, GTM, BD, or founder's office. I work best where strategy and execution sit in the same chair, not where I am handed tickets.",
+    a: "Agentic AI, AI automation, applied AI, or founding engineer, where I build the AI layer and own what it does. Full-time, remote, anywhere. I work best where I own an outcome end to end, not where I am handed tickets.",
+  },
+  {
+    q: "What makes you different from every other AI engineer right now?",
+    a: "Anyone can demo an agent. I ship the half that keeps it alive: I caught email scanners auto-approving deals by pre-fetching the approve link and moved approval onto an authenticated POST; I lock factual claims in code so the model can draft around them but never rewrite them; I used atomic transactions to stop two clients accepting the same bid at once. Guardrails, approvals, the boring parts.",
   },
   {
     q: "What tools and technologies do you use?",
-    a: "n8n, Supabase, and large language model APIs for AI and automation, plus Claude Code and Cowork, and Python, Java, React, JavaScript, REST APIs, and SQL when I need to drop into code.",
+    a: "Claude API, prompt engineering, agent workflow design, guardrails and human-in-the-loop patterns, and n8n. Next.js, React, TypeScript, Python, REST APIs and webhooks. Supabase and MongoDB. Vercel, Docker, Stripe.",
   },
   {
     q: "Where are you studying?",
@@ -50,7 +54,8 @@ export default function Contact() {
             </h1>
             <p className="mt-6 max-w-[48ch] text-[clamp(1.05rem,2vw,1.35rem)] text-ink/80">
               B.E. Computer Science, Thapar Institute, graduating 2026. Looking
-              for a funded startup where my thinking and execution both matter.
+              for a team where I build the AI layer and own what it does.
+              Remote, anywhere.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -66,7 +71,7 @@ export default function Contact() {
                 +91 62840 13296
               </a>
               <a
-                href="/Pari_Goyal_Resume.pdf"
+                href="/Pari_Goyal_AI_Engineer.pdf"
                 target="_blank"
                 rel="noopener"
                 className="rounded-full border-[1.5px] border-ink px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"

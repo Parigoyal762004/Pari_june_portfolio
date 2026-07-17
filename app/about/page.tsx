@@ -6,18 +6,18 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Pari Goyal helps early-stage companies raise capital and scale from zero. Closed a fundraising mandate worth up to ₹20 crore, built GTM and AI systems from scratch. Experience at Akroventures, Oyelabs, Halo Interiors, and ScoutNexa.",
+    "Pari Goyal is an agentic AI and automation engineer. Built a deal-management CRM on Next.js, Supabase and the Claude API that processed 200+ leads and carried a mandate worth up to ₹20 crore, plus production AI agents at Oyelabs and Halo Interiors.",
 };
 
 const roles = [
   {
     title: "First hire · Akroventures",
     dates: "Apr 2026 — Present",
-    lead: "Built the tech from zero. Closed a mandate that moved real capital.",
+    lead: "Built the firm's entire digital infrastructure from nothing in three months.",
     points: [
-      "Helped close a fundraising mandate worth up to ₹20 crore, owning the client relationship and the moving parts that turn a pitch into committed capital.",
-      "Built the entire tech and GTM stack from scratch: a deal-flow engine that sources investable companies on its own, a personalized outreach system, and the site you are reading this on.",
-      "Built a daily content pipeline that turned a daily scramble into a ten-minute morning review and saved close to 10 hours a week.",
+      "Built a deal-management CRM on Next.js, Supabase and the Claude API: public intake, CSV bulk upload, AI-assisted deal analysis, hot/warm/cold classification, and a tokenized human-in-the-loop approval workflow. It has processed 200+ startup leads and carried outreach behind a fundraising mandate worth up to ₹20 crore.",
+      "Caught corporate email scanners auto-triggering approval links by pre-fetching them during phishing checks, and fixed it by moving approval from a GET request to an authenticated POST confirmation.",
+      "Built an n8n content pipeline that turned a daily scramble into a ten-minute review and saved close to 10 hours a week, then fixed the site's search visibility with per-route metadata, JSON-LD and an llms.txt.",
     ],
     color: "#FA6781",
   },
@@ -57,9 +57,9 @@ const roles = [
 ];
 
 const wants = [
-  { label: "The role", value: "GTM, BD, or founder's office" },
-  { label: "The company", value: "Funded, early-stage, moving fast" },
-  { label: "The bar", value: "Where my thinking actually matters" },
+  { label: "The role", value: "Agentic AI, AI automation, or founding engineer" },
+  { label: "The company", value: "Small, AI-forward, moving fast. Remote, anywhere" },
+  { label: "The bar", value: "Where I build the AI layer and own what it does" },
 ];
 
 const lessons = [
@@ -98,12 +98,13 @@ export default function About() {
               I figure things out, move fast, and close what I start.
             </h1>
             <p className="mt-8 max-w-[50ch] text-[clamp(1.15rem,2.2vw,1.45rem)] text-ink/80">
-              I help early-stage companies raise capital and scale from scratch.
-              I have closed real fundraising mandates, built GTM systems from
-              zero, and automated what should never have been manual.
+              I build agentic AI systems that run in production for real
+              companies. Five of them so far, across deal flow, lead
+              qualification, outreach and content, and they are all still
+              running.
             </p>
             <a
-              href="/Pari_Goyal_Resume.pdf"
+              href="/Pari_Goyal_AI_Engineer.pdf"
               target="_blank"
               rel="noopener"
               className="mt-9 inline-block rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5"
