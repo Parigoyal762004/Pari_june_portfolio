@@ -4,36 +4,40 @@ import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
 
 const description =
-  "Pari Goyal helps early-stage companies raise capital and scale from zero. Closed a fundraising mandate worth up to ₹20 crore, builds GTM systems from scratch, and ships agentic AI to production. Open to GTM, BD, and founder's office roles.";
+  "Pari Goyal builds agentic AI systems that run in production, not demos. Five shipped for real companies: deal-flow engines, lead-qualification and quotation pipelines, automation agents, on n8n, Supabase, and the Claude API. One of them carried a mandate worth up to ₹20 crore. Open to agentic AI, AI automation, and founding engineer roles, remote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://parigoyal.com"),
   title: {
-    default: "Pari Goyal | Capital, GTM, and AI Automation",
+    default: "Pari Goyal | Agentic AI & Automation Engineer",
     template: "%s | Pari Goyal",
   },
   description,
   keywords: [
     "Pari Goyal",
-    "AI automation",
-    "agentic workflows",
+    "agentic AI engineer",
+    "AI automation engineer",
+    "applied AI engineer",
+    "founding engineer",
     "AI agents",
+    "LLM pipelines",
+    "agentic workflows",
     "n8n",
     "Supabase",
+    "Claude API",
     "prompt engineering",
-    "lead generation automation",
-    "product",
-    "growth",
-    "SEO",
-    "GEO",
-    "Computer Science student",
+    "guardrails",
+    "human in the loop",
+    "Next.js",
+    "TypeScript",
+    "Python",
     "Thapar Institute",
   ],
   authors: [{ name: "Pari Goyal" }],
   creator: "Pari Goyal",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Pari Goyal | Capital, GTM, and AI Automation",
+    title: "Pari Goyal | Agentic AI & Automation Engineer",
     description,
     url: "https://parigoyal.com",
     siteName: "Pari Goyal",
@@ -50,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pari Goyal | Capital, GTM, and AI Automation",
+    title: "Pari Goyal | Agentic AI & Automation Engineer",
     description,
     images: ["/media/images/og-banner.png"],
   },

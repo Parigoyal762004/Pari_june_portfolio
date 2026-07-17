@@ -5,16 +5,38 @@ import Reveal from "@/components/Reveal";
 import { projects } from "@/lib/projects";
 
 const modes = [
-  { n: "01", line: "I think in conversations.", color: "#59B292" },
-  { n: "02", line: "I move in decisions.", color: "#FA6781" },
-  { n: "03", line: "I ship in code.", color: "#6B4E7A" },
+  { n: "01", line: "I ship in code.", color: "#6B4E7A" },
+  { n: "02", line: "I make it survive production.", color: "#59B292" },
+  { n: "03", line: "I own what it does.", color: "#FA6781" },
 ];
 
 const stats = [
-  { figure: "1st", label: "hire at Akroventures" },
+  { figure: "5", label: "production AI systems shipped" },
+  { figure: "200+", label: "leads through the CRM I built" },
   { figure: "~10 hrs", label: "saved every week" },
-  { figure: "4", label: "companies shipped for" },
-  { figure: "5", label: "production systems built" },
+  { figure: "₹20 Cr", label: "mandate my system carried" },
+];
+
+// The unfakeable part. Nobody asked me to find these.
+const catches = [
+  {
+    n: "01",
+    color: "#FFC94D",
+    bug: "Email scanners were approving deals by themselves.",
+    fix: "Corporate security bots pre-fetched the approve link during phishing checks, firing the send. I moved approval off a GET onto an authenticated POST.",
+  },
+  {
+    n: "02",
+    color: "#5FC7A4",
+    bug: "An LLM will happily rewrite your facts.",
+    fix: "So every factual claim lives locked in code. The model drafts around it and can never reach it.",
+  },
+  {
+    n: "03",
+    color: "#8FCBE3",
+    bug: "Two clients accepting the same bid at the same instant.",
+    fix: "Atomic transactions on acceptance. No race, no double-award, no 2 a.m. apology.",
+  },
 ];
 
 export default function Home() {
@@ -35,18 +57,18 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-paper/65 via-transparent to-paper/25" />
           <Reveal className="relative z-10 mx-auto w-full max-w-content px-[clamp(20px,5vw,64px)] pt-20">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
-              <span>Capital</span>
+              <span>Agentic AI</span>
               <span className="h-3 w-px bg-ink/30" />
-              <span>GTM</span>
+              <span>Automation</span>
               <span className="h-3 w-px bg-ink/30" />
-              <span>AI automation</span>
+              <span>Full-stack</span>
             </p>
             <h1 className="mt-6 max-w-[16ch] font-display text-[clamp(2.4rem,9vw,7.5rem)] font-normal leading-[0.92] tracking-tight">
               I figure it out, then I build it.
             </h1>
             <p className="mt-8 max-w-[46ch] text-[clamp(1.15rem,2.2vw,1.5rem)] text-ink/80">
-              I think in conversations, move in decisions, and ship in code. Real
-              mandates closed, real systems running in production.
+              I build agentic AI systems that run in production, not demos. Five
+              of them, shipped for real companies, still running.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
@@ -56,7 +78,7 @@ export default function Home() {
                 See the work
               </Link>
               <a
-                href="/Pari_Goyal_Resume.pdf"
+                href="/Pari_Goyal_AI_Engineer.pdf"
                 target="_blank"
                 rel="noopener"
                 className="rounded-full border-[1.5px] border-ink px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
@@ -109,8 +131,9 @@ export default function Home() {
             ))}
             <Reveal>
               <p className="mt-10 max-w-[52ch] text-[clamp(1.05rem,2vw,1.3rem)] text-ink-soft">
-                Most problems live in the gap between strategy and execution. I
-                am comfortable owning the whole stretch, the hard calls included.
+                Anyone can demo an agent. Keeping one alive when nobody is
+                watching is the actual job, guardrails and approvals and the
+                unglamorous parts. That is the half I build.
               </p>
             </Reveal>
           </div>
@@ -146,10 +169,12 @@ export default function Home() {
                 </div>
                 <div>
                   <span
-                    className="text-xs font-semibold uppercase tracking-[0.22em]"
+                    className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em]"
                     style={{ color: featured.accent }}
                   >
-                    Featured · {featured.org}
+                    <span>Featured</span>
+                    <span className="h-3 w-px bg-ink/25" />
+                    <span>{featured.org}</span>
                   </span>
                   <h3 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] leading-[1.02]">
                     {featured.title}
@@ -194,8 +219,49 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5 — EXPERIENCE · giant pull-figure ───────────── */}
+        {/* 5 — THE CATCHES · three-column proof of judgment ── */}
         <section className="px-[clamp(20px,5vw,64px)] py-28">
+          <div className="mx-auto max-w-content">
+            <Reveal>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
+                The unglamorous half
+              </p>
+              <h2 className="mb-14 max-w-[24ch] font-display text-[clamp(2rem,5.5vw,3.6rem)] font-normal leading-[1.04]">
+                Three things I caught that nobody asked me to look for.
+              </h2>
+            </Reveal>
+            <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+              {catches.map((c, i) => (
+                <Reveal
+                  key={c.n}
+                  delay={i * 90}
+                  className={i > 0 ? "md:border-l md:border-l-ink/12 md:pl-10" : ""}
+                >
+                  <div
+                    className="border-t-[3px] pt-6"
+                    style={{ borderTopColor: c.color }}
+                  >
+                    <span
+                      className="font-display text-2xl"
+                      style={{ color: c.color }}
+                    >
+                      {c.n}
+                    </span>
+                    <p className="mt-3 font-display text-[clamp(1.25rem,2.1vw,1.6rem)] leading-[1.15]">
+                      {c.bug}
+                    </p>
+                    <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
+                      {c.fix}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6 — EXPERIENCE · giant pull-figure ───────────── */}
+        <section className="bg-paper-2 px-[clamp(20px,5vw,64px)] py-28">
           <Reveal className="mx-auto grid max-w-content items-center gap-x-12 gap-y-6 md:grid-cols-[auto_1fr]">
             <p className="font-display text-[clamp(3.4rem,15vw,11rem)] leading-[0.85] tracking-tight text-coral">
               ₹20<span className="block text-[0.42em] text-ink">crore</span>
@@ -204,13 +270,15 @@ export default function Home() {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
                 Experience
               </p>
-              <h2 className="mt-3 max-w-[20ch] font-display text-[clamp(1.8rem,4vw,2.8rem)] font-normal leading-[1.08]">
-                A fundraising mandate I helped close as the first hire at
-                Akroventures.
+              <h2 className="mt-3 max-w-[22ch] font-display text-[clamp(1.8rem,4vw,2.8rem)] font-normal leading-[1.08]">
+                The deal system I built end to end carried a mandate worth up to
+                ₹20 crore.
               </h2>
               <p className="mt-4 max-w-[48ch] text-ink-soft">
-                I built the tech and GTM from zero. Before that: agentic AI at
-                Oyelabs, automation at Halo Interiors, product at ScoutNexa.
+                First hire at Akroventures. I built the tech from zero, intake to
+                AI deal analysis to tokenized approvals, and it has run 200+
+                leads. Before that: agentic AI at Oyelabs, automation agents at
+                Halo Interiors.
               </p>
               <Link
                 href="/about"
@@ -222,15 +290,15 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* 6 — CONTACT · color-block finale ─────────────── */}
+        {/* 7 — CONTACT · color-block finale ─────────────── */}
         <section className="bg-coral px-[clamp(20px,5vw,64px)] py-28 text-paper">
           <Reveal className="mx-auto max-w-content">
             <h2 className="max-w-[18ch] font-display text-[clamp(2rem,7vw,5rem)] font-normal leading-[1]">
               The next thing is not here yet. I am already moving toward it.
             </h2>
-            <p className="mt-6 max-w-[44ch] text-[clamp(1.1rem,2vw,1.35rem)] text-paper/90">
-              Looking for a funded startup where my thinking and my execution
-              both matter. GTM, BD, or founder&apos;s office.
+            <p className="mt-6 max-w-[46ch] text-[clamp(1.1rem,2vw,1.35rem)] text-paper/90">
+              Looking for a team where I build the AI layer and own what it does.
+              Agentic AI, automation, founding engineer. Remote, anywhere.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a
