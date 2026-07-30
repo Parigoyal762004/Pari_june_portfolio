@@ -56,37 +56,6 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
   return { ref, inView };
 }
 
-/**
- * Scroll position as a 0..1 fraction of total scrollable height, sampled on
- * a single requestAnimationFrame so a fast scroll can't queue up work.
- */
-export function useScrollProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    let frame = 0;
-    const read = () => {
-      frame = 0;
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  return progress;
-}
-
 /** Raw scrollY plus the direction of the last move, rAF-throttled. */
 export function useScrollDirection() {
   const [state, setState] = useState<{ y: number; dir: "up" | "down" }>({

@@ -94,13 +94,6 @@ export default function Home() {
 
           <div className="relative z-10 mx-auto w-full max-w-content px-[clamp(20px,5vw,64px)] pt-20">
             <Reveal variant="blur">
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/40 bg-cream/60 px-3.5 py-1.5 text-xs font-semibold text-teal backdrop-blur-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-teal" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
-                </span>
-                Open to roles
-              </span>
               <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
                 <span>Agentic AI</span>
                 <span className="h-3 w-px bg-ink/30" />
@@ -171,7 +164,7 @@ export default function Home() {
             {stats.map((s, i) => (
               <Reveal
                 key={s.label}
-                delay={i * 110}
+                delay={i * 55}
                 variant="up"
                 className={`min-w-[150px] flex-1 ${
                   i > 0 ? "md:border-l md:border-paper/20 md:pl-6" : ""

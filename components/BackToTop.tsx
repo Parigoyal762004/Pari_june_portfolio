@@ -1,11 +1,39 @@
 "use client";
 
-import { useScrollProgress, scrollToTarget } from "@/lib/motion";
+import { useEffect, useState } from "react";
+import { scrollToTarget } from "@/lib/motion";
 
-/** Appears once there's meaningful scroll behind you, not before. */
+/**
+ * Appears once there's meaningful scroll behind you, not before.
+ *
+ * State flips only when the threshold is actually crossed, rather than on
+ * every scroll frame, so scrolling doesn't drag a React render along with it.
+ */
 export default function BackToTop() {
-  const progress = useScrollProgress();
-  const visible = progress > 0.12;
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const past = scrollable > 0 && window.scrollY / scrollable > 0.12;
+      setVisible((was) => (was === past ? was : past));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <button
