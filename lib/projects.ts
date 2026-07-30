@@ -3,7 +3,10 @@ export type Project = {
   title: string;
   org: string;
   year: string;
+  /** Still frame. Used for cards and as the instant paint on the case study. */
   image: string;
+  /** Optional loop, layered over `image` once it has downloaded. */
+  anim?: string;
   accent: string;
   tagline: string;
   problem: string;
@@ -18,7 +21,7 @@ export const projects: Project[] = [
     title: "Deal-Flow Engine",
     org: "Akroventures",
     year: "2026",
-    image: "/media/images/project-investment-sieve.png",
+    image: "/media/images/project-investment-sieve.webp",
     accent: "#FFC94D",
     tagline: "I stopped sourcing deals by hand and let the system do it.",
     problem:
@@ -34,7 +37,8 @@ export const projects: Project[] = [
     title: "Personalized Outreach Engine",
     org: "Akroventures + Personal",
     year: "2026",
-    image: "/media/animations/06-contact-wave.gif",
+    image: "/media/animations/06-contact-wave-poster.webp",
+    anim: "/media/animations/06-contact-wave.webp",
     accent: "#FA6781",
     tagline: "Cold outreach that reads like one human wrote it for one human.",
     problem:
@@ -50,7 +54,7 @@ export const projects: Project[] = [
     title: "AI Lead Qualification & Quotation Pipeline",
     org: "Oyelabs",
     year: "2026",
-    image: "/media/images/project-lead-comb.png",
+    image: "/media/images/project-lead-comb.webp",
     accent: "#5FC7A4",
     tagline: "Hot, warm, cold. Sorted and quoted before anyone touched it.",
     problem:
@@ -66,7 +70,7 @@ export const projects: Project[] = [
     title: "Daily Content Pipeline",
     org: "Akroventures",
     year: "2026",
-    image: "/media/images/project-content-bloom.png",
+    image: "/media/images/project-content-bloom.webp",
     accent: "#C7B4F0",
     tagline: "Ten hours a week of content busywork, gone.",
     problem:
@@ -82,7 +86,8 @@ export const projects: Project[] = [
     title: "AI Video Automation Agents",
     org: "Halo Interiors LLC",
     year: "2025",
-    image: "/media/animations/05-projects-prism.gif",
+    image: "/media/animations/05-projects-prism-poster.webp",
+    anim: "/media/animations/05-projects-prism.webp",
     accent: "#8FCBE3",
     tagline: "The manual video grind, automated out of existence.",
     problem:

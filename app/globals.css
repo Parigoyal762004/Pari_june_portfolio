@@ -3,12 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --font-fraunces: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-inter: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-dur: 760ms;
+  --reveal-delay: 0ms;
+  --nav-h: 4.5rem;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps shouldn't hide the target under the fixed nav. */
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
 }
 
 body {
@@ -49,13 +53,125 @@ body::before {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* ── Keyboard focus ─────────────────────────────────────────────────
+   Visible for keyboard users, invisible for mouse users. Previously
+   there was no focus style at all, so tabbing through was untrackable. */
+:focus-visible {
+  outline: 2px solid theme("colors.ink");
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible,
+.on-color :focus-visible {
+  outline-color: theme("colors.paper");
+}
+
+/* ── Scroll reveal ──────────────────────────────────────────────────
+   The hidden state is scoped to [data-reveal-ready], an attribute an inline
+   script in <head> sets before first paint. If JS never runs, nothing is
+   ever hidden and the page stays fully readable. It's an attribute rather
+   than a class because React owns <html>'s className and would flag the
+   difference as a hydration mismatch. */
+[data-reveal-ready] [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--reveal-dur) var(--reveal-ease) var(--reveal-delay),
+    transform var(--reveal-dur) var(--reveal-ease) var(--reveal-delay),
+    filter var(--reveal-dur) var(--reveal-ease) var(--reveal-delay),
+    clip-path var(--reveal-dur) var(--reveal-ease) var(--reveal-delay);
+}
+
+[data-reveal-ready] [data-reveal="up"]    { transform: translate3d(0, 30px, 0); }
+[data-reveal-ready] [data-reveal="down"]  { transform: translate3d(0, -30px, 0); }
+[data-reveal-ready] [data-reveal="left"]  { transform: translate3d(-36px, 0, 0); }
+[data-reveal-ready] [data-reveal="right"] { transform: translate3d(36px, 0, 0); }
+[data-reveal-ready] [data-reveal="scale"] { transform: scale(0.94); }
+[data-reveal-ready] [data-reveal="blur"]  { transform: translate3d(0, 18px, 0); filter: blur(14px); }
+[data-reveal-ready] [data-reveal="mask"]  { clip-path: inset(0 0 100% 0); transform: translate3d(0, 12px, 0); }
+
+/* Equal specificity, declared later, so shown always wins. */
+[data-reveal-ready] [data-reveal][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* ── Word-by-word headline reveal ──────────────────────────────────── */
+[data-reveal-ready] .word-reveal > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.5em, 0);
+  transition:
+    opacity 620ms var(--reveal-ease),
+    transform 620ms var(--reveal-ease);
+}
+[data-reveal-ready] .word-reveal[data-shown="true"] > span {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Page entrance ─────────────────────────────────────────────────── */
 .animate-pagein { animation: pagein 0.6s ease both; }
 @keyframes pagein {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 
+/* ── Marquee ───────────────────────────────────────────────────────── */
+.marquee-track {
+  animation: marquee 34s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ── Accordion ─────────────────────────────────────────────────────── */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--reveal-ease);
+}
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* ── Motion opt-out ────────────────────────────────────────────────────
+   One rule that neutralises every motion effect above. The old stylesheet
+   only covered smooth scroll and the page-in animation. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .animate-pagein { animation: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pagein,
+  .marquee-track {
+    animation: none !important;
+  }
+  [data-reveal-ready] [data-reveal],
+  [data-reveal-ready] .word-reveal > span {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .accordion-panel {
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

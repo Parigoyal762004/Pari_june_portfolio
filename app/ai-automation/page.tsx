@@ -43,7 +43,7 @@ const proof = [
 export default function AiAutomation() {
   return (
     <>
-      <main className="overflow-x-hidden">
+      <main id="main" className="overflow-x-hidden">
         {/* HERO */}
         <section className="px-[clamp(20px,5vw,64px)] pt-32 pb-20">
           <Reveal className="mx-auto w-full max-w-content">
@@ -75,7 +75,7 @@ export default function AiAutomation() {
             </Reveal>
             <div className="grid gap-6 md:grid-cols-2">
               {monthOne.map((m, i) => (
-                <Reveal key={m.title} delay={i * 60}>
+                <Reveal key={m.title} delay={i * 90}>
                   <div
                     className="h-full rounded-[20px] border-t-2 bg-paper p-7"
                     style={{ borderTopColor: m.color }}

@@ -1,7 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
+import Accordion from "@/components/Accordion";
 import Footer from "@/components/Footer";
+import HeroMedia from "@/components/HeroMedia";
 import Reveal from "@/components/Reveal";
+import WordReveal from "@/components/WordReveal";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -35,23 +38,32 @@ const faqs = [
 export default function Contact() {
   return (
     <>
-      <main className="overflow-x-hidden">
+      <main id="main" className="overflow-x-hidden">
         {/* HERO · full-height kintsugi ───────────────────── */}
         <section className="relative flex min-h-[100svh] items-center overflow-hidden py-28">
-          <img
-            src="/media/animations/02-about-kintsugi.gif"
+          <HeroMedia
+            poster="/media/animations/02-about-kintsugi-poster.webp"
+            anim="/media/animations/02-about-kintsugi.webp"
             alt="Broken ceramic pieces rejoining with the cracks filled in gold, in the style of kintsugi"
-            className="absolute inset-0 h-full w-full object-cover"
+            parallax={70}
+            priority
           />
           <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/90 to-paper/50" />
           <div className="absolute inset-0 bg-gradient-to-t from-paper/75 via-transparent to-paper/30" />
-          <Reveal className="relative z-10 mx-auto w-full max-w-content px-[clamp(20px,5vw,64px)]">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
-              Contact
-            </p>
-            <h1 className="mt-5 max-w-[18ch] font-display text-[clamp(2rem,6.5vw,4.6rem)] font-normal leading-[1] tracking-tight">
-              The next thing is not here yet. I am already moving toward it.
-            </h1>
+          <div className="relative z-10 mx-auto w-full max-w-content px-[clamp(20px,5vw,64px)]">
+            <Reveal variant="blur">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
+                Contact
+              </p>
+            </Reveal>
+            <WordReveal
+              as="h1"
+              text="The next thing is not here yet. I am already moving toward it."
+              step={60}
+              delay={110}
+              className="mt-5 max-w-[18ch] font-display text-[clamp(2rem,6.5vw,4.6rem)] font-normal leading-[1] tracking-tight"
+            />
+            <Reveal delay={480}>
             <p className="mt-6 max-w-[48ch] text-[clamp(1.05rem,2vw,1.35rem)] text-ink/80">
               B.E. Computer Science, Thapar Institute, graduating 2026. Looking
               for a team where I build the AI layer and own what it does.
@@ -74,40 +86,31 @@ export default function Contact() {
                 href="/Pari_Goyal_AI_Engineer.pdf"
                 target="_blank"
                 rel="noopener"
-                className="rounded-full border-[1.5px] border-ink px-7 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
+                className="rounded-full border-[1.5px] border-ink px-7 py-3.5 text-sm font-semibold transition-all duration-350 ease-reveal hover:-translate-y-0.5 hover:bg-ink hover:text-paper"
               >
                 Resume
               </a>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </section>
 
         {/* FAQ · accordion ───────────────────────────────── */}
         <section className="bg-paper-2 px-[clamp(20px,5vw,64px)] py-24">
-          <Reveal className="mx-auto max-w-content">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
-              FAQ
-            </p>
-            <h2 className="mb-10 mt-3 font-display text-[clamp(2rem,5vw,3.4rem)] font-normal leading-[1.04]">
-              The short answers.
-            </h2>
-            <div className="grid gap-0">
-              {faqs.map((f) => (
-                <details
-                  key={f.q}
-                  className="group border-t border-ink/15 py-6 last:border-b"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[clamp(1.2rem,2.8vw,1.7rem)] transition-colors hover:text-coral">
-                    {f.q}
-                    <span className="shrink-0 text-xl text-coral transition-transform group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 max-w-[65ch] text-ink-soft">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </Reveal>
+          <div className="mx-auto max-w-content">
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-ink-soft">
+                FAQ
+              </p>
+            </Reveal>
+            <WordReveal
+              text="The short answers."
+              className="mb-10 mt-3 font-display text-[clamp(2rem,5vw,3.4rem)] font-normal leading-[1.04]"
+            />
+            <Reveal delay={140}>
+              <Accordion items={faqs.map((f) => ({ q: f.q, a: f.a }))} />
+            </Reveal>
+          </div>
         </section>
       </main>
       <Footer />

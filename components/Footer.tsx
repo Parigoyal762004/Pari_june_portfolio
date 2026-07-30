@@ -11,18 +11,18 @@ export default function Footer() {
           </p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <Link href="/work" className="text-ink-soft hover:text-coral">
+          <Link href="/work" className="text-ink-soft transition-colors hover:text-coral">
             Work
           </Link>
-          <Link href="/about" className="text-ink-soft hover:text-coral">
+          <Link href="/about" className="text-ink-soft transition-colors hover:text-coral">
             About
           </Link>
-          <Link href="/contact" className="text-ink-soft hover:text-coral">
+          <Link href="/contact" className="text-ink-soft transition-colors hover:text-coral">
             Contact
           </Link>
           <a
             href="mailto:goyalpari70@gmail.com"
-            className="text-ink-soft hover:text-coral"
+            className="text-ink-soft transition-colors hover:text-coral"
           >
             goyalpari70@gmail.com
           </a>
@@ -30,7 +30,7 @@ export default function Footer() {
             href="/Pari_Goyal_Resume.pdf"
             target="_blank"
             rel="noopener"
-            className="text-ink-soft hover:text-coral"
+            className="text-ink-soft transition-colors hover:text-coral"
           >
             Resume
           </a>

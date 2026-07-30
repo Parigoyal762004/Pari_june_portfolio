@@ -33,6 +33,12 @@ const config: Config = {
       boxShadow: {
         soft: "0 16px 44px -28px rgba(43, 38, 32, 0.28)",
       },
+      transitionTimingFunction: {
+        reveal: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      transitionDuration: {
+        350: "350ms",
+      },
       keyframes: {
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(24px)" },
@@ -42,10 +48,25 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "pulse-ring": {
+          "0%": { transform: "scale(1)", opacity: "0.7" },
+          "70%, 100%": { transform: "scale(2.4)", opacity: "0" },
+        },
+        "nudge-down": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(6px)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.7s ease forwards",
+        "fade-in": "fade-in 1s ease-out both",
         marquee: "marquee 32s linear infinite",
+        "pulse-ring": "pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "nudge-down": "nudge-down 2s ease-in-out infinite",
       },
     },
   },

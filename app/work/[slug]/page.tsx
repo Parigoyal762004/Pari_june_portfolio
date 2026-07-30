@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
+import HeroMedia from "@/components/HeroMedia";
 import Reveal from "@/components/Reveal";
+import WordReveal from "@/components/WordReveal";
 import { projects, getProject } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -43,12 +45,14 @@ export default function CaseStudy({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      <main>
+      <main id="main">
         <section className="relative flex min-h-[68svh] items-end overflow-hidden">
-          <img
-            src={p.image}
+          <HeroMedia
+            poster={p.image}
+            anim={p.anim}
             alt={p.title}
-            className="absolute inset-0 h-full w-full object-cover"
+            parallax={50}
+            priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/70 to-paper/20" />
           <div className="relative z-10 mx-auto w-full max-w-content px-[clamp(20px,5vw,64px)] pb-12 pt-32">
@@ -64,9 +68,12 @@ export default function CaseStudy({ params }: { params: { slug: string } }) {
             >
               {p.org}, {p.year}
             </p>
-            <h1 className="mt-3 max-w-[20ch] font-display text-[clamp(2.4rem,6vw,4.6rem)] font-normal leading-[1.02] tracking-tight">
-              {p.title}
-            </h1>
+            <WordReveal
+              as="h1"
+              text={p.title}
+              step={60}
+              className="mt-3 max-w-[20ch] font-display text-[clamp(2.4rem,6vw,4.6rem)] font-normal leading-[1.02] tracking-tight"
+            />
             <p className="mt-4 max-w-[42ch] text-[clamp(1.1rem,2vw,1.4rem)] text-ink-soft">
               {p.tagline}
             </p>
@@ -91,8 +98,12 @@ export default function CaseStudy({ params }: { params: { slug: string } }) {
               </ul>
             </div>
             <div className="grid gap-12">
-              {blocks.map((b) => (
-                <Reveal key={b.label} className="bg-cream/30 border border-ink/10 p-6 md:p-8 rounded-2xl">
+              {blocks.map((b, i) => (
+                <Reveal
+                  key={b.label}
+                  delay={i * 90}
+                  className="rounded-2xl border border-ink/10 bg-cream/30 p-6 transition-colors duration-500 hover:border-ink/25 hover:bg-cream/50 md:p-8"
+                >
                   <p
                     className="text-xs font-semibold uppercase tracking-[0.24em]"
                     style={{ color: p.accent }}
