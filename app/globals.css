@@ -87,7 +87,6 @@ body::before {
 [data-reveal-ready] [data-reveal="right"] { transform: translate3d(36px, 0, 0); }
 [data-reveal-ready] [data-reveal="scale"] { transform: scale(0.94); }
 [data-reveal-ready] [data-reveal="blur"]  { transform: translate3d(0, 18px, 0); filter: blur(14px); }
-[data-reveal-ready] [data-reveal="mask"]  { clip-path: inset(0 0 100% 0); transform: translate3d(0, 12px, 0); }
 
 /* Equal specificity, declared later, so shown always wins. */
 [data-reveal-ready] [data-reveal][data-shown="true"] {

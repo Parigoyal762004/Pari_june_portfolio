@@ -38,6 +38,24 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
       return;
     }
 
+    // Measure directly as well as observing. An observer that never reports —
+    // because the element was already on screen when it was created, because
+    // the tab wasn't compositing, because a threshold never quite got crossed —
+    // leaves content stuck at opacity 0 forever, which is a far worse failure
+    // than revealing something a beat early. Anything within a screen of the
+    // viewport is shown outright.
+    const showIfNear = () => {
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.top < vh && r.bottom > -vh) {
+        setInView(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (showIfNear() && once) return;
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -50,7 +68,40 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
       { threshold, rootMargin }
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    // Same measurement on scroll, throttled to one frame and torn down the
+    // moment it succeeds. The observer normally wins the race; this only
+    // matters when it doesn't fire at all, and then it's the difference
+    // between a section that reveals and a section that stays blank.
+    let frame = 0;
+    let done = false;
+    const cleanupBackstop = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    const check = () => {
+      frame = 0;
+      if (showIfNear() && once) {
+        done = true;
+        cleanupBackstop();
+      }
+    };
+    function onScroll() {
+      if (!frame && !done) frame = requestAnimationFrame(check);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    // And once more after layout and fonts have settled.
+    const t = window.setTimeout(check, 1200);
+
+    return () => {
+      window.clearTimeout(t);
+      cleanupBackstop();
+      io.disconnect();
+    };
   }, [threshold, rootMargin, once]);
 
   return { ref, inView };

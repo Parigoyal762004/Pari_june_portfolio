@@ -83,9 +83,9 @@ export default function Home() {
           className="relative flex min-h-[100svh] items-center overflow-hidden"
         >
           <HeroMedia
-            poster="/media/animations/01-hero-murmuration-poster.webp"
-            anim="/media/animations/01-hero-murmuration.webp"
-            alt="A murmuration of starlings turning together, order emerging from many small parts"
+            poster="/media/animations/05-projects-prism-poster.webp"
+            anim="/media/animations/05-projects-prism.webp"
+            alt="A glass prism splitting a beam of white light into a band of colors"
             parallax={70}
             priority
           />
@@ -189,7 +189,7 @@ export default function Home() {
               </p>
             </Reveal>
             {modes.map((m, i) => (
-              <Reveal key={m.n} delay={i * 120} variant="mask">
+              <Reveal key={m.n} delay={i * 120} variant="up">
                 <p
                   className="flex items-baseline gap-3 font-display text-[clamp(1.7rem,7.5vw,5.5rem)] font-normal leading-[1.08] tracking-tight md:gap-8"
                   style={{ color: m.color }}

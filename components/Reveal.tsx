@@ -9,8 +9,7 @@ export type RevealVariant =
   | "left"
   | "right"
   | "scale"
-  | "blur"
-  | "mask";
+  | "blur";
 
 type RevealProps = {
   children: ReactNode;
