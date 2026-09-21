@@ -1,15 +1,5 @@
-// Single source of truth for the site's canonical origin.
-// It was hardcoded as https://parigoyal.com in four places — a domain that
-// isn't owned, so canonical/sitemap/OG all pointed at a site that doesn't
-// exist. Change it HERE only if a custom domain is ever added.
-export const SITE = "https://pari-june-portfolio.vercel.app";
-
-export const PERSON = {
-  name: "Pari Goyal",
-  title: "Agentic AI & Automation Engineer",
-  email: "goyalpari70@gmail.com",
-  phone: "+91-6284013296",
-  github: "https://github.com/Parigoyal762004",
-  linkedin: "https://www.linkedin.com/in/pari-goyal-b9946a216/",
-  location: "India (open to remote, anywhere)",
-};
+// The canonical origin. founder.zero4genz.in has pointed at this Vercel project
+// since 30 Jul 2026 (DNS at Cloudflare, verified in Vercel). The two vercel.app
+// addresses redirect here from next.config.js, so this is the only origin that
+// search engines and answer engines should ever see.
+export const SITE = "https://founder.zero4genz.in";

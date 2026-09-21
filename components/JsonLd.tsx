@@ -1,50 +1,42 @@
-import { SITE, PERSON } from "@/lib/site";
+import { person } from "@/lib/content";
+import { SITE } from "@/lib/site";
 
-// Structured data = the GEO layer. This is what AI answer engines (ChatGPT,
-// Perplexity, Gemini, Google AI Overviews) read to decide how to describe Pari.
-// Keep every claim here TRUE and identical to the resume — the model repeats it.
+// What answer engines read when they decide how to describe Pari. Every claim
+// here has to match the page and the resume word for word in substance,
+// because a model will repeat it as fact.
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: PERSON.name,
+  name: person.name,
   url: SITE,
-  jobTitle: "Agentic AI & Automation Engineer",
-  email: `mailto:${PERSON.email}`,
-  telephone: PERSON.phone,
-  image: `${SITE}/media/images/og-banner.png`,
-  description:
-    "Agentic AI and automation engineer who ships LLM systems that run in production, not demos. Built a deal-management CRM on Next.js, Supabase and the Claude API that has processed 200+ leads and carried a fundraising mandate worth up to ₹20 crore, plus production AI agents for lead qualification, quotations and content.",
-  sameAs: [PERSON.github, PERSON.linkedin],
-  knowsAbout: [
-    "Agentic AI",
-    "AI automation",
-    "Applied AI engineering",
-    "LLM pipelines",
-    "AI agents",
-    "Guardrails and human-in-the-loop design",
-    "Prompt engineering",
-    "n8n",
-    "Supabase",
-    "Claude API",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Python",
-    "REST APIs",
-    "MongoDB",
-    "Stripe",
-    "SEO",
-    "GEO",
-  ],
+  image: `${SITE}/og.png`,
+  jobTitle: "Founder",
+  worksFor: { "@type": "Organization", name: "ZERO", url: person.zero },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Thapar Institute of Engineering and Technology",
   },
-  worksFor: { "@type": "Organization", name: "Akroventures" },
-  seeks: {
-    "@type": "Demand",
-    name: "Agentic AI, AI automation, applied AI, or founding engineer roles (remote, anywhere)",
-  },
+  email: `mailto:${person.email}`,
+  description:
+    "Founder of ZERO (zero4genz.in) and an AI engineer. Builds LLM, retrieval and agent systems with deterministic guardrails: the model drafts, a person approves, and facts live in code where the model cannot change them. Before ZERO, the only engineer at a capital advisory firm, where a ₹20 crore client fundraising mandate came in on the CRM she built.",
+  sameAs: [person.linkedin, person.github, person.zero],
+  knowsAbout: [
+    "AI engineering",
+    "Large language models",
+    "Retrieval-augmented generation",
+    "AI agents",
+    "Human-in-the-loop design",
+    "AI guardrails",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "Supabase",
+    "PostgreSQL",
+    "Claude API",
+    "LangGraph",
+    "n8n",
+    "Hiring",
+  ],
 };
 
 const faqSchema = {
@@ -52,46 +44,26 @@ const faqSchema = {
   "@type": "FAQPage",
   mainEntity: [
     {
-      "@type": "Question",
-      name: "What does Pari Goyal do?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Pari Goyal is an agentic AI and automation engineer. She builds LLM-powered systems that run in production for real companies: a deal-management CRM that has processed 200+ leads and carried a mandate worth up to ₹20 crore, an AI lead-qualification and quotation pipeline wired into Stripe, and automation agents on n8n and the Claude API.",
-      },
+      q: "What does Pari Goyal do?",
+      a: "Pari Goyal is the founder of ZERO (zero4genz.in) and an AI engineer. She builds LLM and agent systems with deterministic guardrails: the model drafts, a person approves, and a business's facts live in code where the model cannot change them.",
     },
     {
-      "@type": "Question",
-      name: "What tools and technologies does Pari Goyal use?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Claude API, prompt engineering, agent workflow design, guardrails and human-in-the-loop patterns, and n8n; Next.js, React, TypeScript, Python, REST APIs and webhooks; Supabase (PostgreSQL) and MongoDB; Vercel, Docker, Git and Stripe.",
-      },
+      q: "What is ZERO?",
+      a: "ZERO is an early-stage startup in India that Pari Goyal founded in July 2026. It hired its founding team before choosing a problem. The team is building The Middle Market, a WhatsApp assistant for Indian businesses too big for pen and paper and too small for enterprise software. It is still in the making.",
     },
     {
-      "@type": "Question",
-      name: "What makes Pari Goyal different from other AI engineers?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "She ships the unglamorous half that keeps agents alive in production. She caught corporate email scanners auto-approving deals by pre-fetching approval links and moved approval from a GET to an authenticated POST; she locks factual claims in code so an LLM can draft around them but never rewrite them; and she used atomic transactions to stop two clients accepting the same bid at once.",
-      },
+      q: "What has Pari Goyal built?",
+      a: "The deal CRM for Akro Ventures, a capital advisory firm, on Next.js, Supabase and the Claude API; the firm's ₹20 crore client fundraising mandate came in on it. ZERO's hiring platform, which took 353 applications. RoleFit, corrective retrieval over job descriptions. Production agents at Oyelabs. GutSense, a breath analyser capstone built by a team of three on synthetic data.",
     },
     {
-      "@type": "Question",
-      name: "What kind of role is Pari Goyal looking for?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Agentic AI, AI automation, applied AI, or founding engineer roles where she builds the AI layer and owns what it does. Full-time, remote, anywhere.",
-      },
+      q: "Where did Pari Goyal study?",
+      a: "B.E. in Computer Science and Engineering at Thapar Institute of Engineering and Technology, Patiala, 2022 to 2026.",
     },
-    {
-      "@type": "Question",
-      name: "Where does Pari Goyal study?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "She is completing a B.E. in Computer Science and Engineering at Thapar Institute of Engineering and Technology, graduating in 2026.",
-      },
-    },
-  ],
+  ].map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
 };
 
 export default function JsonLd() {

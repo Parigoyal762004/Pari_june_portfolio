@@ -3,9 +3,9 @@ import { SITE } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // Explicitly welcome AI answer-engine crawlers — the GEO half. If these are
-    // blocked, ChatGPT / Perplexity / Gemini / AI Overviews can't read or cite
-    // her, and llms.txt is pointless.
+    // Answer-engine crawlers are welcome by name. If they are blocked,
+    // ChatGPT, Perplexity, Gemini and AI Overviews can't read or cite her,
+    // and llms.txt is pointless.
     rules: [
       { userAgent: "*", allow: "/" },
       { userAgent: "GPTBot", allow: "/" },

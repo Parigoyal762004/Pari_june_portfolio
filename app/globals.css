@@ -1,173 +1,1141 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+  The series.
+
+  Two families, two jobs. Courier Prime is the script: scene headings, stage
+  directions, anything a screenplay would print. Anek is everything you read:
+  titles, body, figures. Anek is a variable face from Ek Type in Mumbai with a
+  width axis, which the season numerals use when they arrive.
+
+  Colour belongs to the seasons. Paper and ink carry the reading; each season
+  card carries its own colour, and the reel at the bottom is all of them in a
+  row. Nothing else gets a colour.
+*/
 
 :root {
-  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --reveal-dur: 760ms;
-  --reveal-delay: 0ms;
-  --nav-h: 4.5rem;
+  --paper: #f6f6f2;
+  --paper-2: #ebeae4;
+  --ink: #151515;
+  --ink-2: #5a5a55;
+  --rule: rgba(21, 21, 21, 0.14);
+  --screen: #121212;
+  --screen-on: #eeede7;
+
+  --gutter: clamp(20px, 5vw, 72px);
+  --col: 40rem;
+  --top-h: 56px;
+  --deck-h: 40px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --anek: var(--font-anek), system-ui, sans-serif;
+  --courier: var(--font-courier), "Courier New", monospace;
+  --deva: var(--font-deva), var(--font-anek), sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  /* Anchor jumps shouldn't hide the target under the fixed nav. */
-  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  background-color: theme("colors.paper");
-  color: theme("colors.ink");
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--anek);
+  font-size: 18px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* An underline that draws in from the left. Used on every text link. */
+.u {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition: background-size 0.35s var(--ease);
+}
+.u:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────────── */
+
+.top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  height: var(--top-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  color: var(--top-fg, var(--ink));
+  background: var(--top-bg, transparent);
+  pointer-events: none;
+}
+.top a {
+  pointer-events: auto;
+}
+.top__name {
+  font-weight: 650;
+  font-stretch: 85%;
+  font-size: 17px;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+}
+.top__links {
+  display: flex;
+  gap: clamp(16px, 2.6vw, 32px);
+  font-family: var(--courier);
+  font-size: 14px;
+}
+
+/* ── The cold open ───────────────────────────────────────────────────── */
+
+.open {
+  position: relative;
+  background: var(--paper);
+}
+.open__stage {
+  position: relative;
+}
+.open__page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--top-h) + 32px) var(--gutter) calc(var(--deck-h) + 72px);
+}
+
+.script {
+  font-family: var(--courier);
+  font-size: clamp(15px, 0.55vw + 11px, 19px);
+  line-height: 1.5;
+  width: min(100%, 60ch);
+}
+.script p {
+  margin-bottom: 1.5em;
+}
+.script__character {
+  padding-left: 38%;
+  margin-bottom: 0 !important;
+}
+.script__paren {
+  padding-left: 31%;
+  margin-bottom: 0 !important;
+}
+.script__line {
+  padding-left: 19%;
+  padding-right: 12%;
+}
+.script__cut {
+  text-align: right;
+  margin-bottom: 0 !important;
+}
+.script__name {
+  display: inline-block;
+}
+
+/* The title card. Without JavaScript it is simply the next screen. */
+.screen {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--top-h) var(--gutter) calc(var(--deck-h) + 48px);
+  background: var(--screen);
+  color: var(--screen-on);
+  text-align: center;
+}
+.screen__title {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: min(23vw, 40vh);
+  line-height: 0.8;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+}
+.screen__deva {
+  font-family: var(--deva);
+  font-weight: 600;
+  font-stretch: 90%;
+  font-size: min(7vw, 12vh);
+  line-height: 1;
+  margin-top: 0.35em;
+}
+.screen__line {
+  font-family: var(--courier);
+  font-size: clamp(14px, 0.4vw + 11px, 17px);
+  margin-top: clamp(28px, 5vh, 56px);
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/*
+  With JavaScript, the page pins for a while and the character's name in the
+  script grows into the title. Progress runs 0 to 1 over the extra height.
+*/
+.js:not(.rm) .open {
+  height: 250svh;
+}
+.js:not(.rm) .open__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.js:not(.rm) .open__page {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  will-change: opacity, transform;
+}
+.js:not(.rm) .screen {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.js:not(.rm) .screen__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--screen);
+  opacity: 0;
+  will-change: opacity;
+}
+.js:not(.rm) .screen__inner {
+  position: relative;
+}
+.js:not(.rm) .screen__title {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.js:not(.rm) .screen__deva,
+.js:not(.rm) .screen__line {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* ── Seasons ─────────────────────────────────────────────────────────── */
+
+.season {
   position: relative;
 }
 
-/* Warm film grain so the dark canvas never looks flat */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAnIGhlaWdodD0nMTIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMycvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
-}
-
-/* Warm scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: theme("colors.paper-2");
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(43, 38, 32, 0.18);
-  border-radius: 99px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(43, 38, 32, 0.32);
-}
-
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-/* ── Keyboard focus ─────────────────────────────────────────────────
-   Visible for keyboard users, invisible for mouse users. Previously
-   there was no focus style at all, so tabbing through was untrackable. */
-:focus-visible {
-  outline: 2px solid theme("colors.ink");
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-.on-dark :focus-visible,
-.on-color :focus-visible {
-  outline-color: theme("colors.paper");
-}
-
-/* ── Scroll reveal ──────────────────────────────────────────────────
-   The hidden state is scoped to [data-reveal-ready], an attribute an inline
-   script in <head> sets before first paint. If JS never runs, nothing is
-   ever hidden and the page stays fully readable. It's an attribute rather
-   than a class because React owns <html>'s className and would flag the
-   difference as a hydration mismatch. */
-[data-reveal-ready] [data-reveal] {
-  opacity: 0;
-  transition:
-    opacity var(--reveal-dur) var(--reveal-ease) var(--reveal-delay),
-    transform var(--reveal-dur) var(--reveal-ease) var(--reveal-delay),
-    filter var(--reveal-dur) var(--reveal-ease) var(--reveal-delay);
-}
-
-[data-reveal-ready] [data-reveal="up"]    { transform: translate3d(0, 30px, 0); }
-[data-reveal-ready] [data-reveal="down"]  { transform: translate3d(0, -30px, 0); }
-[data-reveal-ready] [data-reveal="left"]  { transform: translate3d(-36px, 0, 0); }
-[data-reveal-ready] [data-reveal="right"] { transform: translate3d(36px, 0, 0); }
-[data-reveal-ready] [data-reveal="scale"] { transform: scale(0.94); }
-[data-reveal-ready] [data-reveal="blur"]  { transform: translate3d(0, 18px, 0); filter: blur(14px); }
-
-/* Equal specificity, declared later, so shown always wins. */
-[data-reveal-ready] [data-reveal][data-shown="true"] {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-/* ── Word-by-word headline reveal ──────────────────────────────────── */
-[data-reveal-ready] .word-reveal > span {
-  display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 0.5em, 0);
-  transition:
-    opacity 620ms var(--reveal-ease),
-    transform 620ms var(--reveal-ease);
-}
-[data-reveal-ready] .word-reveal[data-shown="true"] > span {
-  opacity: 1;
-  transform: none;
-}
-
-/* ── Page entrance ─────────────────────────────────────────────────── */
-.animate-pagein { animation: pagein 0.6s ease both; }
-@keyframes pagein {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* ── Marquee ───────────────────────────────────────────────────────── */
-.marquee-track {
-  animation: marquee 34s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
-/* ── Accordion ─────────────────────────────────────────────────────── */
-.accordion-panel {
+.card {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  min-height: 480px;
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 420ms var(--reveal-ease);
-}
-.accordion-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.accordion-panel > div {
+  grid-template-rows: auto 1fr;
+  padding: calc(var(--top-h) + 4px) var(--gutter) calc(var(--deck-h) + 44px);
+  background: var(--c);
+  color: var(--on);
   overflow: hidden;
 }
+.card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--courier);
+  font-size: clamp(14px, 0.3vw + 12px, 16px);
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--on) 30%, transparent);
+}
+.card__super {
+  font-style: italic;
+}
+.card__main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: 0;
+}
+.card__num {
+  font-weight: 800;
+  font-size: min(56vh, 40vw);
+  line-height: 0.74;
+  letter-spacing: -0.035em;
+  font-stretch: calc(125% - 50% * var(--cp, 1));
+  font-variant-numeric: lining-nums;
+  margin-bottom: -0.02em;
+  white-space: nowrap;
+}
+.card__side {
+  flex: 0 1 26rem;
+  padding-bottom: 0.4em;
+}
+.card__title {
+  font-weight: 700;
+  font-stretch: 80%;
+  font-size: clamp(36px, 4.6vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+}
+.card__eps {
+  margin-top: clamp(18px, 3vh, 32px);
+  font-family: var(--courier);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.card__eps li {
+  display: grid;
+  grid-template-columns: 3.4em 1fr;
+}
+.card__eps span {
+  opacity: 0.6;
+}
 
-/* ── Motion opt-out ────────────────────────────────────────────────────
-   One rule that neutralises every motion effect above. The old stylesheet
-   only covered smooth scroll and the page-in animation. */
+/* The unwritten season: an empty storyboard frame, numeral in outline. */
+.card--blank {
+  background: var(--paper);
+  color: var(--ink);
+}
+.card--blank::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--top-h) - 8px) calc(var(--gutter) * 0.5) calc(var(--deck-h) + 24px);
+  border: 1.5px dashed rgba(21, 21, 21, 0.24);
+  pointer-events: none;
+}
+/* Variable fonts overlap contours inside a glyph, and a bare stroke draws
+   those seams. Painting the stroke first and filling paper over it hides
+   everything inside the letter and keeps half the stroke outside. */
+.card--blank .card__num {
+  color: var(--paper);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+}
+.card--blank .card__top {
+  border-top: 0;
+}
+.next__body {
+  margin-top: 18px;
+  font-size: clamp(18px, 0.5vw + 15px, 21px);
+  max-width: 24em;
+}
+.next__mail {
+  display: inline-block;
+  margin-top: 22px;
+  font-weight: 650;
+  font-stretch: 85%;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.1;
+}
+.next__more {
+  margin-top: 14px;
+  font-family: var(--courier);
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+/*
+  Paper that slides over the card while the card holds still. The margin is
+  the dwell: the card sits fully on screen for that long before any paper
+  arrives, and the numeral tightens during it.
+*/
+.pages,
+.credits {
+  margin-top: var(--dwell, 60svh);
+}
+.pages {
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(88px, 14vh, 160px) var(--gutter) clamp(120px, 18vh, 200px);
+  box-shadow: 0 -1px 0 var(--rule);
+}
+
+/* ── A scene ─────────────────────────────────────────────────────────── */
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--col)) minmax(0, 1fr);
+  column-gap: clamp(16px, 3vw, 48px);
+}
+.scene > * {
+  grid-column: 2;
+}
+.scene + .scene {
+  margin-top: clamp(128px, 20vh, 240px);
+}
+
+.scene__slug {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  font-family: var(--courier);
+  font-size: clamp(15px, 0.3vw + 13px, 17px);
+  line-height: 1.4;
+}
+.scene__no {
+  color: var(--accent, var(--ink-2));
+}
+.scene__no:first-child {
+  text-align: right;
+}
+.scene__heading {
+  text-transform: uppercase;
+}
+
+.scene__title {
+  margin-top: clamp(20px, 3vh, 32px);
+  font-weight: 650;
+  font-stretch: 82%;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.scene__meta {
+  margin-top: 16px;
+  font-family: var(--courier);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.scene__script {
+  margin-top: clamp(28px, 4vh, 40px);
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+.scene__script > * {
+  grid-column: 2;
+}
+.scene__script > p {
+  font-size: clamp(18px, 0.35vw + 16px, 21px);
+  line-height: 1.55;
+  max-width: 36em;
+  text-wrap: pretty;
+}
+.scene__script > p + p,
+.scene__script > p + ul,
+.scene__script > ul + p {
+  margin-top: 0.9em;
+}
+.scene__script > ul {
+  font-size: clamp(18px, 0.35vw + 16px, 21px);
+  line-height: 1.55;
+  max-width: 36em;
+}
+
+/* INSERT: the screenplay's close-up on an object. Here, the number. */
+.insert {
+  grid-column: 2 / -1;
+  margin: clamp(40px, 7vh, 72px) 0;
+}
+.insert__label {
+  font-family: var(--courier);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.insert__figure {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(76px, 12vw, 196px);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  margin-top: 12px;
+  color: var(--accent, var(--ink));
+  white-space: nowrap;
+}
+.insert__caption {
+  margin-top: 16px;
+  max-width: 30em;
+  font-size: clamp(16px, 0.2vw + 15px, 18px);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Dialogue: set the way a script sets it, in Courier, indented. */
+.dialogue {
+  font-family: var(--courier);
+  font-size: clamp(15px, 0.3vw + 13px, 17px);
+  line-height: 1.5;
+  margin: 2em 0;
+}
+.dialogue__who {
+  padding-left: 33%;
+}
+.dialogue__line {
+  padding-left: 14%;
+  padding-right: 8%;
+}
+
+.scene__stack {
+  margin-top: clamp(28px, 4vh, 40px);
+  font-family: var(--courier);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.scene__links {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-weight: 600;
+  font-stretch: 90%;
+  font-size: 17px;
+}
+
+/* ── Interval ────────────────────────────────────────────────────────── */
+
+.interval {
+  position: relative;
+  z-index: 3;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.2em;
+  padding: var(--top-h) var(--gutter) calc(var(--deck-h) + 48px);
+  background: var(--screen);
+  color: var(--screen-on);
+  text-align: center;
+}
+.interval__en {
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(52px, 11vw, 176px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.interval__hi {
+  font-family: var(--deva);
+  font-weight: 600;
+  font-size: clamp(30px, 4.2vw, 68px);
+  line-height: 1.2;
+  opacity: 0.82;
+}
+
+/* ── Special features ────────────────────────────────────────────────── */
+
+.specials {
+  position: relative;
+  z-index: 3;
+  background: var(--paper-2);
+  padding: clamp(96px, 16vh, 180px) var(--gutter);
+}
+.specials__head {
+  max-width: 72rem;
+  margin: 0 auto clamp(48px, 8vh, 88px);
+}
+.specials__title {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(56px, 9vw, 136px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+.specials__intro {
+  margin-top: 16px;
+  font-family: var(--courier);
+  font-size: clamp(15px, 0.3vw + 13px, 17px);
+}
+.specials__list {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(40px, 6vh, 64px);
+}
+.special {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(24px, 5vw, 80px);
+  align-items: baseline;
+}
+.special__name {
+  position: relative;
+  font-weight: 700;
+  font-stretch: 80%;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.012em;
+}
+/* The DVD menu cursor. */
+.special__name::before {
+  content: "\25B8";
+  position: absolute;
+  left: -0.85em;
+  top: 0.12em;
+  font-size: 0.6em;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.special:hover .special__name::before {
+  opacity: 1;
+  transform: none;
+}
+.special__when {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--courier);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.special__text {
+  font-size: clamp(17px, 0.3vw + 15px, 20px);
+  line-height: 1.55;
+  max-width: 34em;
+}
+
+/* ── Credits ─────────────────────────────────────────────────────────── */
+
+.credits {
+  position: relative;
+  z-index: 2;
+  background: var(--screen);
+  color: var(--screen-on);
+  padding: clamp(120px, 22vh, 240px) var(--gutter) calc(var(--deck-h) + 96px);
+}
+.credits__list {
+  max-width: 52rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+}
+.credits__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(20px, 3vw, 40px);
+  align-items: baseline;
+}
+.credits__role {
+  text-align: right;
+  font-family: var(--courier);
+  font-size: 14px;
+  opacity: 0.7;
+}
+.credits__names {
+  font-weight: 600;
+  font-stretch: 88%;
+  font-size: clamp(18px, 0.4vw + 16px, 22px);
+  line-height: 1.3;
+}
+.credits__links {
+  max-width: 52rem;
+  margin: clamp(80px, 14vh, 140px) auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+  font-weight: 600;
+  font-stretch: 88%;
+  font-size: 18px;
+}
+.credits__end {
+  max-width: 52rem;
+  margin: clamp(80px, 14vh, 140px) auto 0;
+  text-align: right;
+  font-family: var(--courier);
+  font-size: 16px;
+}
+
+/* ── The deck and the reel ───────────────────────────────────────────── */
+
+/* The reel is the whole series in a row: one segment per season, in its
+   colour, with the last one left empty. It sits on the bottom edge. */
+.reel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  height: calc(8px + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  display: flex;
+  gap: 2px;
+  background: rgba(18, 18, 18, 0.9);
+  transition: height 0.2s var(--ease);
+}
+.reel:hover,
+.reel:focus-within {
+  height: calc(14px + var(--safe-b));
+}
+.reel__seg {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  background: var(--c);
+  opacity: 0.4;
+  transition: opacity 0.3s var(--ease);
+}
+.reel__seg[data-watched="true"] {
+  opacity: 1;
+}
+.reel__seg--blank {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(238, 237, 231, 0.5);
+}
+.reel__seg::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--courier);
+  font-size: 12px;
+  padding: 4px 8px;
+  background: rgba(18, 18, 18, 0.92);
+  color: var(--screen-on);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+.reel__seg:hover::after,
+.reel__seg:focus-visible::after {
+  opacity: 1;
+}
+.reel__head {
+  position: absolute;
+  top: -3px;
+  bottom: calc(-3px + var(--safe-b));
+  left: 0;
+  width: 2px;
+  background: var(--screen-on);
+  box-shadow: 0 0 0 1px rgba(18, 18, 18, 0.6);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.deck {
+  position: fixed;
+  left: calc(var(--gutter) * 0.5);
+  bottom: calc(18px + var(--safe-b));
+  z-index: 50;
+  height: var(--deck-h);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+  background: rgba(18, 18, 18, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--screen-on);
+  border-radius: 4px;
+  font-family: var(--courier);
+  font-size: 13px;
+}
+.deck__btn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 3px;
+  transition: background 0.2s var(--ease);
+}
+.deck__btn:hover {
+  background: rgba(238, 237, 231, 0.12);
+}
+.deck__btn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.deck__stamp {
+  padding: 0 10px;
+  min-width: 8.5ch;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.deck__scene {
+  padding: 0 10px 0 12px;
+  border-left: 1px solid rgba(238, 237, 231, 0.2);
+  max-width: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.deck__cc {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(238, 237, 231, 0.5);
+  height: 22px;
+  min-width: 0;
+  margin: 0 5px;
+  padding: 0 5px;
+}
+.deck__cc[aria-pressed="false"] {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* ── Subtitles ───────────────────────────────────────────────────────── */
+
+.subs {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--deck-h) + 40px + var(--safe-b));
+  z-index: 45;
+  width: min(88vw, 38rem);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+.subs__line {
+  display: inline;
+  font-weight: 500;
+  font-size: clamp(16px, 0.4vw + 14px, 20px);
+  line-height: 1.55;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.78);
+  padding: 2px 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: opacity 0.35s var(--ease);
+}
+.subs__line[data-show="false"] {
+  opacity: 0;
+}
+
+/* ── Previously ──────────────────────────────────────────────────────── */
+
+.prev {
+  position: fixed;
+  top: calc(var(--top-h) + 4px);
+  right: var(--gutter);
+  z-index: 45;
+  width: min(calc(100vw - 2 * var(--gutter)), 22rem);
+  padding: 16px 18px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-family: var(--courier);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: prev-in 0.5s var(--ease) both;
+}
+.prev__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.prev__close {
+  font-size: 18px;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  margin: -4px -6px 0 0;
+}
+.prev li {
+  display: grid;
+  grid-template-columns: 6ch 1fr;
+  gap: 8px;
+}
+.prev li + li {
+  margin-top: 6px;
+}
+.prev__date {
+  color: var(--ink-2);
+}
+@keyframes prev-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ── Episode pages ───────────────────────────────────────────────────── */
+
+.ep-head {
+  min-height: 78svh;
+  display: grid;
+  align-content: end;
+  padding: calc(var(--top-h) + 40px) var(--gutter) clamp(40px, 7vh, 72px);
+  background: var(--c);
+  color: var(--on);
+}
+.ep-head__code {
+  font-family: var(--courier);
+  font-size: 15px;
+}
+.ep-head__title {
+  margin-top: 18px;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(52px, 8.6vw, 140px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.ep-head__meta {
+  margin-top: clamp(24px, 4vh, 40px);
+  font-family: var(--courier);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.ep-body {
+  padding: clamp(72px, 12vh, 128px) var(--gutter) clamp(96px, 14vh, 160px);
+}
+.ep-body .scene + .scene {
+  margin-top: clamp(64px, 10vh, 104px);
+}
+.ep-body .scene__title {
+  font-size: clamp(28px, 3vw, 40px);
+  max-width: none;
+}
+.ep-list {
+  display: grid;
+  gap: 0.8em;
+}
+.ep-list li {
+  position: relative;
+  padding-left: 1.4em;
+}
+/* Small squares in the season's colour. A dash here would read as the em
+   dash the whole site refuses. */
+.ep-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.62em;
+  width: 0.32em;
+  height: 0.32em;
+  background: var(--accent, currentColor);
+}
+
+.ep-next {
+  display: block;
+  text-decoration: none;
+  padding: clamp(56px, 10vh, 104px) var(--gutter);
+  background: var(--c);
+  color: var(--on);
+}
+.ep-next__label {
+  font-family: var(--courier);
+  font-size: 15px;
+}
+.ep-next__title {
+  margin-top: 12px;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(40px, 6vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+  transition: transform 0.4s var(--ease);
+}
+.ep-next:hover .ep-next__title {
+  transform: translateX(10px);
+}
+
+/* ── Not found ───────────────────────────────────────────────────────── */
+
+.lost {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--top-h) var(--gutter);
+}
+
+/* Without JavaScript the controls can't do anything, so they don't appear,
+   and the top bar stays with the cold open instead of floating over colour
+   it can't read. */
+html:not(.js) .deck,
+html:not(.js) .reel,
+html:not(.js) .subs {
+  display: none;
+}
+html:not(.js) .top {
+  position: absolute;
+}
+
+/* ── Narrow screens ──────────────────────────────────────────────────── */
+
+@media (max-width: 899px) {
+  .scene {
+    display: block;
+  }
+  .scene__slug {
+    display: flex;
+    gap: 12px;
+  }
+  .scene__no:last-child {
+    display: none;
+  }
+  .scene__script {
+    display: block;
+  }
+  .insert {
+    margin: 44px 0;
+  }
+  .deck__scene {
+    display: none;
+  }
+  .special {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+  .special__name::before {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --top-h: 52px;
+  }
+  .top__links {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .card__main {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 22px;
+  }
+  .card__num {
+    font-size: min(58vw, 36vh);
+  }
+  .card__side {
+    flex: none;
+    padding-bottom: 0;
+  }
+  .card__title {
+    font-size: clamp(34px, 9.5vw, 48px);
+  }
+  .card__top {
+    font-size: 13px;
+  }
+  .script__character {
+    padding-left: 30%;
+  }
+  .script__paren {
+    padding-left: 22%;
+  }
+  .script__line {
+    padding-left: 10%;
+    padding-right: 4%;
+  }
+  .credits__row {
+    grid-template-columns: 1fr;
+    text-align: center;
+    row-gap: 4px;
+  }
+  .credits__role {
+    text-align: center;
+  }
+  .credits__end {
+    text-align: center;
+  }
+  .dialogue__who {
+    padding-left: 24%;
+  }
+  .dialogue__line {
+    padding-left: 6%;
+    padding-right: 0;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .card__main {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .card__num {
+    font-size: 52vh;
+  }
+  .card__eps {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-pagein,
-  .marquee-track {
-    animation: none !important;
-  }
-  [data-reveal-ready] [data-reveal],
-  [data-reveal-ready] .word-reveal > span {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
-  .accordion-panel {
-    transition: none;
-  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+  }
+  .card__num {
+    font-stretch: 75%;
   }
 }

@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#FA6781"/>
-  <text x="50%" y="52%" dy="0.35em" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#FBF6EE">P</text>
+  <rect width="64" height="64" rx="10" fill="#121212"/>
+  <g transform="translate(6 44)">
+    <rect x="0" width="8" height="12" fill="#D3D8D7"/>
+    <rect x="9" width="8" height="12" fill="#EDC233"/>
+    <rect x="18" width="8" height="12" fill="#DD5337"/>
+    <rect x="27" width="8" height="12" fill="#5B6B7C"/>
+    <rect x="36" width="8" height="12" fill="#4A4678"/>
+    <rect x="45.75" y="0.75" width="6.5" height="10.5" fill="none" stroke="#EEEDE7" stroke-width="1.5"/>
+  </g>
 </svg>

@@ -1,120 +1,100 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anek_Latin, Courier_Prime } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import BackToTop from "@/components/BackToTop";
 import JsonLd from "@/components/JsonLd";
-import Nav from "@/components/Nav";
-import ScrollProgress from "@/components/ScrollProgress";
+import TopTone from "@/components/TopTone";
 import { SITE } from "@/lib/site";
 
-// Self-hosted from the build output instead of two render-blocking round
-// trips to fonts.googleapis.com and fonts.gstatic.com on every page load.
-const fraunces = Fraunces({
-  subsets: ["latin"],
+// Anek: Ek Type, Mumbai. Variable in weight and width; the width axis is what
+// the season numerals animate. latin-ext carries the rupee sign.
+const anek = Anek_Latin({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-anek",
 });
 
-const inter = Inter({
+// Courier Prime was drawn for screenplays, which is what the script parts are.
+const courier = Courier_Prime({
   subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-courier",
+});
+
+// Only the glyphs for परी and इंटरवल, cut from Anek Devanagari. 12 KB instead
+// of the whole script.
+const deva = localFont({
+  src: "./fonts/anek-devanagari-subset.woff2",
+  weight: "500 800",
+  display: "swap",
+  variable: "--font-deva",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
 const description =
-  "Pari Goyal builds agentic AI systems that run in production, not demos. Five shipped for real companies: deal-flow engines, lead-qualification and quotation pipelines, automation agents, on n8n, Supabase, and the Claude API. One of them carried a mandate worth up to ₹20 crore. Open to agentic AI, AI automation, and founding engineer roles, remote.";
+  "Pari Goyal founded ZERO and builds AI systems that know what they aren't allowed to do. Before that she was the only engineer at a capital advisory firm, where a ₹20 crore mandate came in on the CRM she built. Her year, told as a series in five seasons.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Pari Goyal | Agentic AI & Automation Engineer",
+    default: "Pari Goyal",
     template: "%s | Pari Goyal",
   },
   description,
-  keywords: [
-    "Pari Goyal",
-    "agentic AI engineer",
-    "AI automation engineer",
-    "applied AI engineer",
-    "founding engineer",
-    "AI agents",
-    "LLM pipelines",
-    "agentic workflows",
-    "n8n",
-    "Supabase",
-    "Claude API",
-    "prompt engineering",
-    "guardrails",
-    "human in the loop",
-    "Next.js",
-    "TypeScript",
-    "Python",
-    "Thapar Institute",
-  ],
-  authors: [{ name: "Pari Goyal" }],
+  authors: [{ name: "Pari Goyal", url: SITE }],
   creator: "Pari Goyal",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Pari Goyal | Agentic AI & Automation Engineer",
+    title: "Pari Goyal",
     description,
     url: SITE,
     siteName: "Pari Goyal",
-    images: [
-      {
-        url: "/media/images/og-banner.png",
-        width: 1200,
-        height: 630,
-        alt: "Pari Goyal, AI automation and agentic workflow builder",
-      },
-    ],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Pari Goyal, five seasons so far" }],
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pari Goyal | Agentic AI & Automation Engineer",
+    title: "Pari Goyal",
     description,
-    images: ["/media/images/og-banner.png"],
+    images: ["/og.png"],
   },
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#121212",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable}`}
-      // The inline script below stamps an attribute on <html> before React
-      // hydrates, which React would otherwise report as a server/client
-      // mismatch. Suppression applies to this element only.
+      className={`${anek.variable} ${courier.variable} ${deva.variable}`}
+      // The script below adds classes to <html> before React hydrates.
       suppressHydrationWarning
     >
       <head>
         {/*
-          Marks the document as able to run the reveal animations, before the
-          first paint. globals.css only hides a [data-reveal] element inside
-          .reveal-ready, so if this script never runs — JS disabled, a bundle
-          that fails to load — nothing is hidden and the page reads normally
-          instead of being a wall of invisible text.
+          "js" turns on the pinned cold open; without it the script page and
+          the title card are simply two screens, one after the other. "rm"
+          means the viewer asked for reduced motion: nothing pins or grows.
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.setAttribute("data-reveal-ready","")`,
+            __html: `(function(d){d.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("rm")})(document.documentElement)`,
           }}
         />
       </head>
-      <body className="relative min-h-screen overflow-x-hidden bg-paper font-body leading-relaxed text-ink">
-        <ScrollProgress />
-        <div className="relative z-10">
-          <JsonLd />
-          <Nav />
-          {children}
-        </div>
-        <BackToTop />
+      <body>
+        <JsonLd />
+        <TopTone />
+        {children}
       </body>
     </html>
   );
