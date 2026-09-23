@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
 import TopTone from "@/components/TopTone";
+import Visit from "@/components/Visit";
 import { SITE } from "@/lib/site";
 
 // Anek: Ek Type, Mumbai. Variable in weight and width; the width axis is what
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd />
         <TopTone />
+        <Visit />
         {children}
       </body>
     </html>

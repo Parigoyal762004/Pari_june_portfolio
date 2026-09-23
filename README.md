@@ -47,6 +47,31 @@ Type: Anek Latin (Ek Type, Mumbai) and Courier Prime, self-hosted by `next/font`
 `app/fonts/anek-devanagari-subset.woff2` holds only the glyphs for परी and इंटरवल; if
 a new Devanagari word is added, cut a new subset from Google Fonts with `&text=`.
 
+## Traffic
+
+Every page view writes one row to `public.portfolio_visits` in the shared Supabase
+project: path, the `?ref=` tag, the referring site's hostname, country, device class
+and a random per-session id. No IP address, no user agent, no cookie. The key in
+`SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` is publishable, and row-level security
+lets it insert and nothing else.
+
+Tag any link you share and the tag is recorded, then wiped from the address bar:
+
+    https://founder.zero4genz.in/?ref=linkedin-bio
+    https://founder.zero4genz.in/?ref=email-sarthak
+
+`?utm_source=` works the same way. The tag lasts the whole session, so an episode
+opened later is still credited to the link that started it. Ask Claude for the
+numbers, or read them with any Supabase client:
+
+```sql
+select ref, count(*) visits, count(distinct visitor) sessions
+from portfolio_visits group by ref order by visits desc;
+```
+
+Counting is skipped unless `VERCEL_ENV` is `production`, so previews and local runs
+stay out of the numbers.
+
 ## Run and ship
 
 ```bash
