@@ -86,6 +86,14 @@ export function NextSeason() {
               {nextSeason.title}
             </h2>
             <p className="next__body">{nextSeason.body}</p>
+            {nextSeason.link && (
+              <p className="next__more">
+                <a className="u" href={nextSeason.link.href} target="_blank" rel="noopener noreferrer">
+                  {nextSeason.link.label} &rarr;
+                </a>
+              </p>
+            )}
+            {nextSeason.invite && <p className="next__body next__invite">{nextSeason.invite}</p>}
             <a className="next__mail u" href={`mailto:${person.email}`}>
               {person.email}
             </a>
