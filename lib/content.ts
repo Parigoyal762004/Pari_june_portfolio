@@ -467,7 +467,7 @@ export const nextSeason = {
   name: "Next",
   span: "Now, unscheduled",
   title: "Something I'm trying",
-  body: "One thread has started. I'm building the systems I used to build inside companies for small businesses directly, the ones that run on WhatsApp with nobody technical in the building. A product catalogue that sends the order, a paper register turned into a tool, a jeweller's prices that move with the day's gold rate. It's early, and a few other things are running at the same time, so I don't know which one this season is about yet.",
+  body: "One thread has started. I'm building the systems I used to build inside companies for small businesses directly, the ones that run on WhatsApp with nobody technical in the building. It's early, and a few other things are running next to it, so I don't know which one this season is about yet.",
   link: { href: "https://pari-builds.vercel.app", label: "the work so far" },
   invite: "If you want to be in it, write to me.",
   stamp: "Next",

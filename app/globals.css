@@ -381,6 +381,17 @@ button {
 .card--blank .card__top {
   border-top: 0;
 }
+/* Season six now carries real copy, so give its column more width (the body wraps
+   shorter) and a smaller numeral, so the title always clears the sticky header. */
+.card--blank .card__side {
+  flex: 0 1 36rem;
+}
+.card--blank .card__num {
+  font-size: min(42vh, 30vw);
+}
+.card--blank .next__body {
+  max-width: 30em;
+}
 .next__body {
   margin-top: 18px;
   font-size: clamp(18px, 0.5vw + 15px, 21px);
