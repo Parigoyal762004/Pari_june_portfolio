@@ -35,7 +35,7 @@ const deva = localFont({
 });
 
 const description =
-  "Pari Goyal founded ZERO and builds AI systems that know what they aren't allowed to do. Before that she was the only engineer at a capital advisory firm, where a ₹20 crore mandate came in on the CRM she built. Her year, told as a series in five seasons.";
+  "Pari Goyal is an AI engineer looking for a forward deployed or applied AI role. She builds AI systems that know what they aren't allowed to do: she was the only engineer at a capital advisory firm, where a ₹20 crore mandate came in through the CRM she built. Her year, told as a series in five seasons.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

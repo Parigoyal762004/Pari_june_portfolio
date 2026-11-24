@@ -70,7 +70,7 @@ export const person = {
   deva: "परी",
   email: "goyalpari70@gmail.com",
   zeroEmail: "founder@zero4genz.in",
-  linkedin: "https://www.linkedin.com/in/pari-goyal-b9946a216/",
+  linkedin: "https://www.linkedin.com/in/pariigoyalll",
   github: "https://github.com/Parigoyal762004",
   zero: "https://www.zero4genz.in",
   resume: "/Pari_Goyal_Resume.pdf",
@@ -85,7 +85,7 @@ export const coldOpen = {
   fadeIn: "FADE IN:",
   slug: "INT. PARI'S ROOM - NIGHT",
   name: "PARI GOYAL",
-  intro: ", 22, runs a company called ZERO. Eight people. No office.",
+  intro: ", 22, AI engineer. Looking for a forward deployed or applied AI role, in Bengaluru or remote.",
   action: [
     "She builds AI systems that know what they aren't allowed to do.",
     "A year ago she hadn't had her first job.",
@@ -193,7 +193,7 @@ export const seasons: Season[] = [
     on: "#211A08",
     accent: "#7A5E00",
     tone: "light",
-    say: "two internships at the same time. one of the companies shut down.",
+    say: "one startup shut down. the next job taught me agents.",
     episodes: [
       {
         code: "S2E1",
@@ -214,15 +214,15 @@ export const seasons: Season[] = [
       {
         code: "S2E2",
         slug: "INT. OYELABS - DAY",
-        title: "First agents with real customers on the other end",
-        when: "Feb to Apr 2026",
+        title: "First agents, built with a client's founders",
+        when: "Apr 2026",
         role: "Agentic AI intern",
         stamp: "Mar 2026",
         episode: "oyelabs-agents",
         script: [
           {
             kind: "p",
-            text: "Built on n8n, Supabase and the Claude and OpenAI APIs, for live client projects. One pipeline took a lead from a form, checked it against the leads we already had, sorted it hot, warm or cold, drafted a quotation, and sent it to a manager to approve before anything reached the customer.",
+            text: "Built on n8n, Supabase and the Claude and OpenAI APIs, for client projects. One pipeline took a lead from a form, checked it against the leads we already had, sorted it hot, warm or cold, drafted a quotation, and sent it to a manager to approve before anything reached the customer.",
           },
           {
             kind: "p",
@@ -257,7 +257,7 @@ export const seasons: Season[] = [
         slug: "INT. AKRO VENTURES - DAY",
         title: "The only engineer",
         when: "Apr to Jun 2026",
-        role: "Technology and operations, first technical hire",
+        role: "Sole engineer (Marketing, Operations and Technology Associate)",
         stamp: "Apr 2026",
         episode: "akro-deal-platform",
         script: [
@@ -267,17 +267,17 @@ export const seasons: Season[] = [
           },
           {
             kind: "p",
-            text: "The deal CRM has a public intake form, CSV bulk upload that copes with whatever the columns are called, a Claude summary of every deal, and a hot, warm or cold call on each one. The model drafts. It never sends. Every outgoing email waits for a person to approve it on a single-use link, and the firm's facts live in code where the model can't reach them, so it can't invent them either.",
+            text: "The deal CRM has a public intake form, CSV bulk upload that copes with whatever the columns are called, and an AI read of every pitch deck: a summary, the risks and the right service, first on Claude and later on Llama via Groq to cut cost. The model drafts. It never sends. Every outgoing email waits for a person to approve it on a single-use link, and the firm's facts live in code where the model can't reach them, so it can't invent them either.",
           },
           {
             kind: "insert",
             label: "INSERT - WHAT CAME IN ON IT",
             figure: "₹20 crore",
             caption:
-              "the client fundraising mandate the firm won on the CRM that replaced its paper process. 200+ startup leads went through it.",
+              "the fundraising mandate the firm won. It came in through the CRM that replaced its paper process.",
           },
         ],
-        stack: ["Next.js", "Supabase", "PostgreSQL", "Claude API"],
+        stack: ["Next.js", "Supabase", "PostgreSQL", "Claude API", "Groq"],
         say: "they ran on paper when i got there. actual paper.",
       },
       {
@@ -324,7 +324,7 @@ export const seasons: Season[] = [
       {
         code: "S4E1",
         slug: "INT. PARI'S ROOM - NIGHT",
-        title: "I asked my rejections what they had in common",
+        title: "Which skills do AI roles actually screen for?",
         when: "Jul 2026",
         role: "Personal project, live",
         stamp: "Jul 2026",
@@ -332,7 +332,7 @@ export const seasons: Season[] = [
         script: [
           {
             kind: "p",
-            text: "I was applying to AI engineering roles and getting skill-mismatch rejections without ever being told which skill. The job descriptions were sitting in my browser history the whole time. So I put them in a database and asked them.",
+            text: "I wanted to know which skills AI engineering roles actually screen for. The job descriptions I had applied to were sitting in my browser history, so I put them in a database and asked them.",
           },
           {
             kind: "dialogue",
@@ -368,13 +368,13 @@ export const seasons: Season[] = [
           {
             kind: "insert",
             label: "INSERT - WHO APPLIED",
-            figure: "353",
+            figure: "401",
             caption:
-              "applications to a company that had no product yet. 96 assignments reviewed, 123 interviews booked, 8 people hired.",
+              "applications to a company that had no product yet. 104 take-home builds reviewed, 90+ interviews in three weeks, 8 people hired.",
           },
         ],
         stack: ["Next.js", "TypeScript", "Supabase", "Resend", "Calendly"],
-        say: "no funding, no product. 353 people applied anyway.",
+        say: "no funding, no product. 401 people applied anyway.",
       },
     ],
   },
@@ -395,17 +395,21 @@ export const seasons: Season[] = [
         code: "S5E1",
         slug: "INT. ZERO - DAY",
         title: "The Middle Market",
-        when: "Aug 2026 to now",
-        role: "Founder, team of eight",
-        stamp: "Now",
+        when: "Aug to Nov 2026",
+        role: "Founder, team of eight (paused Nov 2026)",
+        stamp: "Nov 2026",
         script: [
           {
             kind: "p",
-            text: "Eight people across India, in engineering, business and marketing. Everyone writes an update every evening, and anyone can argue with a target in the open.",
+            text: "Eight people across India, in engineering, business and marketing. Everyone wrote an update every evening, and anyone could argue with a target in the open.",
           },
           {
             kind: "p",
-            text: "We're building an assistant on WhatsApp for businesses too big for pen and paper and too small for enterprise software. It answers customers from the business's own records and hands the chat to the owner when it isn't sure. It's still in the making.",
+            text: "We built the first version of an assistant on WhatsApp for businesses too big for pen and paper and too small for enterprise software. It answers customers from the business's own records and hands the chat to the owner when it isn't sure.",
+          },
+          {
+            kind: "p",
+            text: "I paused ZERO in November 2026. After a year of short stints, I want a few steady years on one team.",
           },
         ],
         link: { href: "https://www.zero4genz.in/middle-market", label: "zero4genz.in/middle-market" },
@@ -413,6 +417,27 @@ export const seasons: Season[] = [
       },
       {
         code: "S5E2",
+        slug: "INT. VIBE HOSTEL, NADDI - DAY",
+        title: "Four apps for a hostel in ten days",
+        when: "Nov 2026 to now",
+        role: "Pro bono client project",
+        stamp: "Nov 2026",
+        script: [
+          {
+            kind: "p",
+            text: "The owner's web agency left on bad terms. I worked out the old setup from the GoDaddy account alone, got the domain under her control, and in ten days put four live apps on it from one codebase: websites for both properties with booking, a money portal and a front-desk app.",
+          },
+          {
+            kind: "p",
+            text: "The team runs the front desk and the money on them every day. Both sites are ready for Google and AI answers, and stay out of search until the owner signs off.",
+          },
+        ],
+        stack: ["JavaScript", "Python", "Supabase", "Vercel", "DNS"],
+        link: { href: "https://vibehostel.in", label: "vibehostel.in" },
+        say: "the agency left. i was already living there.",
+      },
+      {
+        code: "S5E3",
         slug: "INT. PARI'S ROOM - LATER",
         title: "Off camera",
         when: "Most evenings",
@@ -465,13 +490,13 @@ export const nextSeason = {
   n: 6,
   id: "next",
   name: "Next",
-  span: "Now, unscheduled",
-  title: "Something I'm trying",
-  body: "One thread has started. I'm building the systems I used to build inside companies for small businesses directly, the ones that run on WhatsApp with nobody technical in the building. It's early, and a few other things are running next to it, so I don't know which one this season is about yet.",
-  link: { href: "https://pari-builds.vercel.app", label: "the work so far" },
-  invite: "If you want to be in it, write to me.",
+  span: "Now",
+  title: "Looking for my next team",
+  body: "I'm looking for a forward deployed or applied AI engineering role at a startup, in Bengaluru or remote: a team I can stay with for a few years, close to real customers.",
+  link: undefined as { href: string; label: string } | undefined,
+  invite: "Hiring for one? Write to me.",
   stamp: "Next",
-  say: "started this one. casting's still open.",
+  say: "casting's open. this time i'm the one auditioning.",
 };
 
 export const credits = {
@@ -479,7 +504,7 @@ export const credits = {
     { role: "A series by", names: ["Pari Goyal"] },
     { role: "GutSense, with", names: ["Daisy", "Akashdeep Singh"] },
     { role: "ZERO, with", names: ["a team of eight"] },
-    { role: "Special thanks", names: ["all 353 people who applied to ZERO"] },
+    { role: "Special thanks", names: ["all 401 people who applied to ZERO"] },
     { role: "Type", names: ["Anek, by Ek Type, Mumbai", "Courier Prime, by Alan Dague-Greene"] },
     { role: "Colour", names: ["the seasons of north India"] },
     { role: "Keyboard", names: ["K plays, C toggles commentary", "J and L skip a scene"] },
@@ -559,17 +584,17 @@ export const episodes: DeepDive[] = [
     slug: "oyelabs-agents",
     code: "S2E2",
     season: 2,
-    title: "First agents with real customers on the other end",
+    title: "First agents, built with a client's founders",
     slugLine: "INT. OYELABS - DAY",
-    when: "February to April 2026",
+    when: "April 2026",
     role: "Agentic AI intern",
     description:
-      "Pari Goyal's first production AI agents at Oyelabs: a lead qualification and quotation pipeline with manager approval, and an SOP system that gave managers back 20+ hours a week.",
+      "Pari Goyal's first AI agents at Oyelabs: a lead qualification and quotation pipeline with manager approval, and an SOP system that gave managers back 20+ hours a week.",
     sections: [
       {
         heading: "The job",
         body: [
-          "My first agents with real customers on the other end, built on n8n, Supabase and the Claude and OpenAI APIs, for Oyelabs' live client projects.",
+          "My first agents, built on n8n, Supabase and the Claude and OpenAI APIs, for Oyelabs' client projects.",
         ],
       },
       {
@@ -601,9 +626,9 @@ export const episodes: DeepDive[] = [
     title: "The only engineer",
     slugLine: "INT. AKRO VENTURES - DAY",
     when: "April to June 2026",
-    role: "Technology and operations, first technical hire",
+    role: "Sole engineer (Marketing, Operations and Technology Associate)",
     description:
-      "How Pari Goyal built the deal platform for a capital advisory firm that ran on paper: intake, Claude summaries, human approval on single-use links, and the ₹20 crore mandate that came in on it.",
+      "How Pari Goyal built the deal platform for a capital advisory firm that ran on paper: intake, AI deal summaries, human approval on single-use links, and the ₹20 crore mandate that came in through it.",
     sections: [
       {
         heading: "Where it started",
@@ -652,7 +677,7 @@ export const episodes: DeepDive[] = [
     slug: "rolefit",
     code: "S4E1",
     season: 4,
-    title: "I asked my rejections what they had in common",
+    title: "Which skills do AI roles actually screen for?",
     slugLine: "INT. PARI'S ROOM - NIGHT",
     when: "July 2026",
     role: "Personal project, live",
@@ -666,7 +691,7 @@ export const episodes: DeepDive[] = [
       {
         heading: "Why",
         body: [
-          "I was applying to a lot of AI engineering roles and getting a lot of skill-mismatch rejections without ever being told which skill. The job descriptions were sitting in my browser history the whole time, so I put them in a database and asked them directly.",
+          "I wanted to know which skills AI engineering roles actually screen for. The job descriptions I had applied to were sitting in my browser history, so I put them in a database and asked them directly.",
         ],
       },
       {
@@ -701,7 +726,7 @@ export const episodes: DeepDive[] = [
     when: "From 31 July 2026",
     role: "Founder, ZERO",
     description:
-      "How Pari Goyal hired ZERO's founding team before picking the problem: a hiring platform she wrote in under a week, 353 applications, 96 assignments, 123 interviews booked and 8 people hired.",
+      "How Pari Goyal hired ZERO's founding team before picking the problem: a hiring platform she wrote in under a week, 401 applications, 104 take-home builds, 90+ interviews and 8 people hired.",
     sections: [
       {
         heading: "The bet",
@@ -726,7 +751,7 @@ export const episodes: DeepDive[] = [
       {
         heading: "What happened",
         body: [
-          "353 people applied to a company that had no product yet. I reviewed 96 assignments, 123 interviews were booked, and 8 people joined. The team is now building The Middle Market.",
+          "401 people applied to a company that had no product yet. I reviewed 104 take-home builds, ran 90+ interviews in three weeks, and 8 people joined. The team worked on The Middle Market until I paused ZERO in November 2026.",
         ],
       },
     ],
