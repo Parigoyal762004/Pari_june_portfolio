@@ -52,7 +52,7 @@ const faqSchema = {
     },
     {
       q: "What has Pari Goyal built?",
-      a: "The deal CRM for Akro Ventures, a capital advisory firm, on Next.js, Supabase and LLM APIs (Claude, later Llama on Groq); the firm's ₹20 crore client fundraising mandate came in through it. Websites, a money portal and a front-desk app for Vibe Hostel, shipped in ten days. ZERO's hiring platform, which took 401 applications. RoleFit, corrective retrieval over job descriptions. Agents at Oyelabs. GutSense, a breath analyser capstone built by a team of three on synthetic data.",
+      a: "The deal CRM for Akro Ventures, a capital advisory firm, on Next.js, Supabase and LLM APIs (Claude, later Llama on Groq); the firm's ₹20 crore client fundraising mandate came in through it. Websites, a money portal and a front-desk app for Vibe Hostel and The Hush House, still being built. The brand and website for Dhanya Patti, a handcrafted Himachali brand. ZERO's hiring platform, which took 401 applications. RoleFit, corrective retrieval over job descriptions. Agents at Oyelabs. GutSense, a breath analyser capstone built by a team of three on synthetic data.",
     },
     {
       q: "Where did Pari Goyal study?",
