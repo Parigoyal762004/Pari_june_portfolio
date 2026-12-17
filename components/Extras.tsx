@@ -1,5 +1,6 @@
 import { credits, interval, nextSeason, person, specials } from "@/lib/content";
 import { Out } from "./Icons";
+import Still from "./Still";
 import { pad } from "./Season";
 
 /** The Hindi film interval, where the year turns from jobs to ZERO. */
@@ -47,7 +48,18 @@ export function Specials() {
               {s.name}
               <span className="special__when">{s.when}</span>
             </h3>
-            <p className="special__text">{s.text}</p>
+            <div className="special__body">
+              <p className="special__text">{s.text}</p>
+              {s.link && (
+                <p className="special__link">
+                  <a className="u" href={s.link.href} target="_blank" rel="noopener">
+                    {s.link.label}
+                    <Out />
+                  </a>
+                </p>
+              )}
+              {s.still && <Still src={s.still.src} alt={s.still.alt} />}
+            </div>
           </li>
         ))}
       </ol>

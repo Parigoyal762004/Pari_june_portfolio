@@ -37,10 +37,14 @@ GitHub: https://github.com/Parigoyal762004
   under a week (Next.js, Supabase, Resend, Calendly): 401 applications, 104 take-home
   builds reviewed, 90+ interviews in three weeks, 8 hired. The team built a first version
   of The Middle Market, a WhatsApp assistant for small businesses. Paused in Nov 2026.
-- Nov 2026 to now, Vibe Hostel and The Hush House (pro bono). Took over the domain after
-  the owner's web agency left and shipped four live apps in ten days from one codebase:
-  two property websites with booking, a money portal and a front-desk app the team uses
-  every day.
+- Nov 2026 to now, Vibe Hostel and The Hush House (pro bono, still building). Took over the
+  domain after the owner's web agency left and built, from one codebase, two property
+  websites with booking (https://vibehostel.in, https://hush.vibehostel.in), a money portal
+  and a front-desk app the team uses every day.
+- Dec 2026 to now, Dhanya Patti (https://dhanyapatti.com), a handcrafted Himachali brand
+  run by Surbhi Rana. Brand identity and website, still building.
+- Nov 2026 to now, daily vlogs from Naddi, Himachal Pradesh:
+  https://www.youtube.com/@pariiiii_g
 
 ## Education
 

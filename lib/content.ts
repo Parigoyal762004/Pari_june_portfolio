@@ -39,6 +39,11 @@ export type Episode = {
   /** A deep-dive page under /episodes, if this scene has one. */
   episode?: string;
   link?: { href: string; label: string };
+  /** Extra live links, shown after `link`. */
+  more?: { href: string; label: string }[];
+  /** A real screenshot of the live thing. `reel` is the whole page, which
+   *  scrolls slowly inside the frame. `badge` is stamped over it. */
+  still?: { src: string; reel?: string; alt: string; url: string; badge?: string };
   /** What the date readout in the player shows while this scene is on screen. */
   stamp: string;
   /** Pari's commentary, shown as a subtitle when the scene reaches the middle. */
@@ -89,6 +94,7 @@ export const coldOpen = {
   action: [
     "She builds AI systems that know what they aren't allowed to do.",
     "A year ago she hadn't had her first job.",
+    "Right now she lives in Naddi, above Dharamshala, building for the people around her: a hostel's software and a Himachali brand.",
   ],
   character: "PARI",
   paren: "(to camera)",
@@ -274,10 +280,17 @@ export const seasons: Season[] = [
             label: "INSERT - WHAT CAME IN ON IT",
             figure: "₹20 crore",
             caption:
-              "the fundraising mandate the firm won. It came in through the CRM that replaced its paper process.",
+              "the fundraising mandate the firm won, brought in by outreach sourced through the CRM. 200+ startup leads went through it.",
           },
         ],
         stack: ["Next.js", "Supabase", "PostgreSQL", "Claude API", "Groq"],
+        link: { href: "https://www.akroventures.com", label: "akroventures.com" },
+        still: {
+          src: "/stills/akro.webp",
+          reel: "/stills/akro-reel.webp",
+          alt: "The Akro Ventures website, scrolling from top to bottom",
+          url: "akroventures.com",
+        },
         say: "they ran on paper when i got there. actual paper.",
       },
       {
@@ -394,9 +407,9 @@ export const seasons: Season[] = [
       {
         code: "S5E1",
         slug: "INT. ZERO - DAY",
-        title: "The Middle Market",
+        title: "The Middle Market, paused",
         when: "Aug to Nov 2026",
-        role: "Founder, team of eight (paused Nov 2026)",
+        role: "Founder, team of eight. Paused since November 2026",
         stamp: "Nov 2026",
         script: [
           {
@@ -413,36 +426,76 @@ export const seasons: Season[] = [
           },
         ],
         link: { href: "https://www.zero4genz.in/middle-market", label: "zero4genz.in/middle-market" },
+        still: {
+          src: "/stills/middle-market.webp",
+          alt: "The Middle Market page on zero4genz.in",
+          url: "zero4genz.in/middle-market",
+          badge: "Paused",
+        },
         say: "eight people, one slack, an update from everyone every evening.",
       },
       {
         code: "S5E2",
         slug: "INT. VIBE HOSTEL, NADDI - DAY",
-        title: "Four apps for a hostel in ten days",
+        title: "Everything a hostel runs on",
         when: "Nov 2026 to now",
-        role: "Pro bono client project",
+        role: "Pro bono client project, still building",
         stamp: "Nov 2026",
         script: [
           {
             kind: "p",
-            text: "The owner's web agency left on bad terms. I worked out the old setup from the GoDaddy account alone, got the domain under her control, and in ten days put four live apps on it from one codebase: websites for both properties with booking, a money portal and a front-desk app.",
+            text: "The owner's web agency left on bad terms. I worked out the old setup from the GoDaddy account alone, got the domain under her control, and built what the two properties now run on from one codebase: a website for each with direct booking, a money portal and a front-desk app.",
           },
           {
             kind: "p",
-            text: "The team runs the front desk and the money on them every day. Both sites are ready for Google and AI answers, and stay out of search until the owner signs off.",
+            text: "The team runs the front desk and the money on them every day. I live here, so the feedback comes over breakfast, and the work keeps going.",
           },
         ],
         stack: ["JavaScript", "Python", "Supabase", "Vercel", "DNS"],
         link: { href: "https://vibehostel.in", label: "vibehostel.in" },
+        more: [{ href: "https://hush.vibehostel.in", label: "hush.vibehostel.in" }],
+        still: {
+          src: "/stills/vibe.webp",
+          reel: "/stills/vibe-reel.webp",
+          alt: "The Vibe Hostel website, scrolling from top to bottom",
+          url: "vibehostel.in",
+        },
         say: "the agency left. i was already living there.",
       },
       {
         code: "S5E3",
+        slug: "EXT. NADDI, KANGRA - DAY",
+        title: "A Himachali brand, made round by round",
+        when: "Dec 2026 to now",
+        role: "Brand and website, with Surbhi Rana. Still building",
+        stamp: "Dec 2026",
+        script: [
+          {
+            kind: "p",
+            text: "Dhanya Patti is Surbhi Rana's handcrafted brand from the hills: crochet for the home, skirts to wear, and tea on the way. Himachali artisans make it by hand, round by round.",
+          },
+          {
+            kind: "p",
+            text: "I'm doing the brand and the website. The logo, a site laid out like a granny-square blanket with the logo as the centre square, and a shop that sends orders to Instagram, because that's where her customers already talk to her.",
+          },
+        ],
+        stack: ["Next.js", "TypeScript", "Brand identity", "Vercel"],
+        link: { href: "https://dhanyapatti.com", label: "dhanyapatti.com" },
+        still: {
+          src: "/stills/dhanya.webp",
+          reel: "/stills/dhanya-reel.webp",
+          alt: "The Dhanya Patti website: a grid of crochet cushions, skirts and the people who make them",
+          url: "dhanyapatti.com",
+        },
+        say: "this is what i'm working on today.",
+      },
+      {
+        code: "S5E4",
         slug: "INT. PARI'S ROOM - LATER",
         title: "Off camera",
         when: "Most evenings",
         stamp: "Now",
-        script: [{ kind: "p", text: "Piano. Guitar. Singing. Reading, on purpose now." }],
+        script: [{ kind: "p", text: "Piano. Guitar. Singing. Reading, on purpose now. And a camera, most days." }],
         say: "no streaks, no goals. just practice.",
       },
     ],
@@ -459,10 +512,17 @@ export const interval = {
 
 export const specials = {
   title: "Special features",
-  intro: "Things I built for myself. Nobody asked for them.",
+  intro: "Things I made for myself. Nobody asked for them.",
   stamp: "Extras",
   say: "most of these started because something was annoying me.",
   items: [
+    {
+      name: "Daily vlogs",
+      when: "Nov 2026 to now",
+      text: "Life in Naddi, a village above Dharamshala, filmed and edited by me. I shoot it, cut it, and make the thumbnails, then read the numbers to see what made a stranger click.",
+      link: { href: "https://www.youtube.com/@pariiiii_g", label: "youtube.com/@pariiiii_g" },
+      still: { src: "/stills/vlog.webp", alt: "A vlog thumbnail: sunset over Naddi and a polaroid of Pari" },
+    },
     {
       name: "Doorway",
       when: "Jul 2026",
@@ -477,11 +537,6 @@ export const specials = {
       name: "Shatavri",
       when: "Feb 2026",
       text: "Turns a huge PDF, like the Economic Survey, into study notes. Python does the splitting, combining and typesetting, and the model summarises one chapter at a time, so nothing ever overflows a context window.",
-    },
-    {
-      name: "ContextSnap",
-      when: "Jan 2026",
-      text: "A small CLI that gathers the decisions scattered across my LLM chats into one Markdown file I can paste into the next one. Python standard library only.",
     },
   ],
 };
@@ -502,13 +557,18 @@ export const nextSeason = {
 export const credits = {
   rows: [
     { role: "A series by", names: ["Pari Goyal"] },
-    { role: "GutSense, with", names: ["Daisy", "Akashdeep Singh"] },
+    { role: "Vibe Hostel and The Hush House, for", names: ["Surbhi Rana"] },
+    { role: "Vibe Hostel photographs", names: ["Khushi"] },
+    { role: "Dhanya Patti, with", names: ["Surbhi Rana", "and the artisans who make it"] },
+    { role: "Dhanya Patti photographs", names: ["@jhanjari.parv", "@soulsearch.diaries"] },
     { role: "ZERO, with", names: ["a team of eight"] },
+    { role: "GutSense, with", names: ["Daisy", "Akashdeep Singh"] },
     { role: "Special thanks", names: ["all 401 people who applied to ZERO"] },
     { role: "Type", names: ["Anek, by Ek Type, Mumbai", "Courier Prime, by Alan Dague-Greene"] },
     { role: "Colour", names: ["the seasons of north India"] },
+    { role: "Filmed in", names: ["Naddi, Himachal Pradesh"] },
     { role: "Keyboard", names: ["K plays, C toggles commentary", "J and L skip a scene"] },
-    { role: "Last updated", names: ["21 September 2026"] },
+    { role: "Last updated", names: ["17 December 2026"] },
   ],
   stamp: "Fin",
 };
@@ -520,6 +580,7 @@ export const credits = {
  */
 export const previously: { date: string; text: string }[] = [
   { date: "2026-09-21", text: "This site became a series." },
+  { date: "2026-12-17", text: "New episode: Dhanya Patti. ZERO is paused. Screenshots of the live work." },
 ];
 
 export type DeepDive = {
@@ -671,7 +732,7 @@ export const episodes: DeepDive[] = [
       },
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Claude API", "n8n", "Vercel"],
-    links: [{ href: "https://akroventures.com", label: "akroventures.com" }],
+    links: [{ href: "https://www.akroventures.com", label: "akroventures.com" }],
   },
   {
     slug: "rolefit",

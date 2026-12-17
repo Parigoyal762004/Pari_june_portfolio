@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Episode, Script } from "@/lib/content";
 import { Out } from "./Icons";
+import Still from "./Still";
 
 export function ScriptBlock({ block }: { block: Script }) {
   if (block.kind === "p") return <p>{block.text}</p>;
@@ -53,8 +54,9 @@ export default function Scene({ ep }: { ep: Episode }) {
           <ScriptBlock key={i} block={b} />
         ))}
       </div>
+      {ep.still && <Still {...ep.still} />}
       {ep.stack && <p className="scene__stack">{ep.stack.join(", ")}</p>}
-      {(ep.episode || ep.link) && (
+      {(ep.episode || ep.link || ep.more) && (
         <p className="scene__links">
           {ep.episode && (
             <Link className="u" href={`/episodes/${ep.episode}`}>
@@ -67,6 +69,12 @@ export default function Scene({ ep }: { ep: Episode }) {
               <Out />
             </a>
           )}
+          {ep.more?.map((l) => (
+            <a key={l.href} className="u" href={l.href} target="_blank" rel="noopener">
+              {l.label}
+              <Out />
+            </a>
+          ))}
         </p>
       )}
       {ep.say && <p className="sr-only">Pari&apos;s commentary: {ep.say}</p>}
